@@ -1,12 +1,11 @@
 
-const CACHE_NAME = "wrong-note-v1";
+const CACHE_NAME = "wrong-note-v2";
 
 const FILES = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png"
+  "./icon.svg"
 ];
 
 self.addEventListener("install", event => {
@@ -20,8 +19,7 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
+        keys.filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
     )
