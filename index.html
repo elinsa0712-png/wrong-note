@@ -6,9 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#8c9b83">
 <meta name="description" content="나의 문제를 모으고 다시 이해하는 오답노트">
-
 <title>오답노트</title>
-
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 
@@ -45,9 +43,7 @@ button,input,textarea,select {
   font-family:inherit;
 }
 
-button {
-  cursor:pointer;
-}
+button { cursor:pointer; }
 
 header {
   padding:24px 21px 15px;
@@ -62,9 +58,7 @@ header {
   letter-spacing:-1px;
 }
 
-.logo span {
-  color:var(--dark);
-}
+.logo span { color:var(--dark); }
 
 .header-sub {
   font-size:11px;
@@ -87,17 +81,10 @@ main {
   padding:5px 19px 25px;
 }
 
-.screen {
-  display:none;
-}
+.screen { display:none; }
+.screen.active { display:block; }
 
-.screen.active {
-  display:block;
-}
-
-.greeting {
-  margin:12px 0 20px;
-}
+.greeting { margin:12px 0 20px; }
 
 .greeting h2 {
   font-size:21px;
@@ -206,13 +193,8 @@ main {
   font-weight:600;
 }
 
-.primary-btn:active {
-  opacity:.8;
-}
-
-.full-btn {
-  width:100%;
-}
+.primary-btn:active { opacity:.8; }
+.full-btn { width:100%; }
 
 .outline-btn {
   border:1px solid var(--line);
@@ -319,9 +301,7 @@ main {
   margin-bottom:8px;
 }
 
-.page-heading {
-  margin:13px 0 22px;
-}
+.page-heading { margin:13px 0 22px; }
 
 .page-heading h2 {
   font-size:21px;
@@ -334,11 +314,7 @@ main {
   margin:0;
 }
 
-/* 입력 화면 */
-
-.form-group {
-  margin-bottom:17px;
-}
+.form-group { margin-bottom:17px; }
 
 .form-group label {
   display:block;
@@ -373,9 +349,7 @@ textarea {
   line-height:1.7;
 }
 
-textarea::placeholder,input::placeholder {
-  color:#b6b8b1;
-}
+textarea::placeholder,input::placeholder { color:#b6b8b1; }
 
 .photo-box {
   background:white;
@@ -394,9 +368,7 @@ textarea::placeholder,input::placeholder {
   margin-bottom:7px;
 }
 
-.photo-box input {
-  display:none;
-}
+.photo-box input { display:none; }
 
 #imagePreview {
   max-width:100%;
@@ -416,11 +388,125 @@ textarea::placeholder,input::placeholder {
   font-size:11px;
 }
 
-/* 목록 */
+/* 사진 편집기 */
 
-.search-box {
+.editor-box {
+  display:none;
+  margin-top:15px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:13px;
+}
+
+.editor-title {
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+
+.editor-description {
+  color:var(--sub);
+  font-size:10px;
+  line-height:1.6;
   margin-bottom:12px;
 }
+
+.tool-row {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.tool-btn {
+  border:1px solid var(--line);
+  background:#fafaf8;
+  color:var(--text);
+  border-radius:11px;
+  padding:11px 5px;
+  font-size:11px;
+  font-weight:600;
+}
+
+.tool-btn.active {
+  background:var(--light);
+  border:1.5px solid var(--green);
+  color:var(--dark);
+}
+
+.editor-controls {
+  background:#f8f8f5;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:12px;
+}
+
+.control-line {
+  display:flex;
+  justify-content:space-between;
+  font-size:11px;
+  margin-bottom:6px;
+}
+
+.control-line strong { color:var(--dark); }
+
+.editor-controls input[type="range"] {
+  padding:0;
+  border:none;
+  background:transparent;
+  accent-color:var(--green);
+  margin-bottom:13px;
+}
+
+#blurControlArea { display:none; }
+
+.editor-canvas-wrap {
+  width:100%;
+  overflow:hidden;
+  background:#e9e9e5;
+  border-radius:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#editorCanvas {
+  display:block;
+  max-width:100%;
+  height:auto;
+  touch-action:none;
+  cursor:crosshair;
+}
+
+.editor-actions {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:7px;
+  margin-top:11px;
+}
+
+.editor-actions button {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:10px;
+  padding:10px 3px;
+  font-size:10px;
+  color:var(--text);
+}
+
+.editor-save {
+  margin-top:10px;
+}
+
+.editor-warning {
+  color:#9a8066;
+  font-size:10px;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.search-box { margin-bottom:12px; }
 
 .filter-row {
   display:flex;
@@ -475,8 +561,6 @@ textarea::placeholder,input::placeholder {
   padding-left:9px;
   border-left:3px solid var(--green);
 }
-
-/* 상세 화면 */
 
 .detail-box {
   background:white;
@@ -561,9 +645,7 @@ textarea::placeholder,input::placeholder {
   word-break:break-word;
 }
 
-.reveal-card.open .reveal-content {
-  display:block;
-}
+.reveal-card.open .reveal-content { display:block; }
 
 .reveal-card.open .arrow {
   transform:rotate(180deg);
@@ -599,8 +681,6 @@ textarea::placeholder,input::placeholder {
   gap:9px;
   margin:15px 0;
 }
-
-/* 설정 */
 
 .settings-card {
   background:white;
@@ -662,9 +742,7 @@ textarea::placeholder,input::placeholder {
   min-width:60px;
 }
 
-.nav-icon {
-  font-size:20px;
-}
+.nav-icon { font-size:20px; }
 
 .nav-item.active {
   color:var(--dark);
@@ -684,9 +762,7 @@ textarea::placeholder,input::placeholder {
 }
 
 @media(min-width:600px) {
-  main {
-    padding-top:15px;
-  }
+  main { padding-top:15px; }
 }
 </style>
 </head>
@@ -703,9 +779,7 @@ textarea::placeholder,input::placeholder {
 
 <main>
 
-<!-- 홈 -->
 <section id="home" class="screen active">
-
   <div class="greeting">
     <h2>오늘도 차근차근 📖</h2>
     <p>모르는 문제를 하나씩 이해해 봐요.</p>
@@ -734,41 +808,31 @@ textarea::placeholder,input::placeholder {
     <div class="progress-bar">
       <div class="progress-fill" id="progressFill"></div>
     </div>
-    <div class="progress-desc" id="progressDesc">
-      저장한 문제를 하나씩 이해해 보세요!
-    </div>
+    <div class="progress-desc" id="progressDesc">저장한 문제를 하나씩 이해해 보세요!</div>
   </div>
 
-  <button class="primary-btn full-btn" onclick="prepareAdd()">
-    + 새로운 문제 저장하기
-  </button>
+  <button class="primary-btn full-btn" onclick="prepareAdd()">+ 새로운 문제 저장하기</button>
 
   <div class="section-title">
     <h3>최근 저장한 문제</h3>
     <button class="small-btn" onclick="showScreen('list')">전체 보기 →</button>
   </div>
-
   <div id="recentList"></div>
 
   <div class="section-title">
     <h3>다시 확인할 문제</h3>
     <button class="small-btn" onclick="showScreen('review')">전체 보기 →</button>
   </div>
-
   <div id="reviewList"></div>
-
 </section>
 
-<!-- 문제 추가 -->
 <section id="add" class="screen">
-
   <div class="page-heading">
     <h2 id="formTitle">문제 저장하기</h2>
     <p>나중에 다시 풀고 싶은 문제를 기록해 보세요.</p>
   </div>
 
   <form id="questionForm">
-
     <div class="form-group">
       <label>과목</label>
       <select id="subject">
@@ -794,19 +858,66 @@ textarea::placeholder,input::placeholder {
 
     <div class="form-group">
       <label>문제 사진 <span>(선택)</span></label>
-
       <label class="photo-box" for="photoInput">
         <strong>📷</strong>
         사진을 선택하거나 촬영하세요.
-        <div style="font-size:10px;margin-top:5px">
-          JPG, PNG 등의 이미지
-        </div>
-        <input type="file" id="photoInput" accept="image/*">
+        <div style="font-size:10px;margin-top:5px">JPG, PNG 등의 이미지</div>
+        <input type="file" id="photoInput" accept="image/*" capture="environment">
       </label>
 
       <img id="imagePreview" alt="문제 사진 미리보기">
-      <button type="button" class="remove-photo" id="removePhoto"
-        onclick="removeImage()">사진 삭제</button>
+      <button type="button" class="remove-photo" id="removePhoto" onclick="removeImage()">사진 삭제</button>
+
+      <div class="editor-box" id="editorBox">
+        <div class="editor-title">사진 편집하기 ✏️</div>
+        <div class="editor-description">
+          아래 사진을 손가락으로 문지르면 필기를 지울 수 있어요.
+        </div>
+
+        <div class="tool-row">
+          <button type="button" class="tool-btn active" id="whiteTool" onclick="setTool('white')">
+            ⬜ 일반 지우개
+          </button>
+          <button type="button" class="tool-btn" id="blurTool" onclick="setTool('blur')">
+            🌫️ 블러 지우개
+          </button>
+        </div>
+
+        <div class="editor-controls">
+          <div class="control-line">
+            <span>브러시 크기</span>
+            <strong id="brushValue">25</strong>
+          </div>
+          <input type="range" id="brushSize" min="5" max="100" value="25">
+
+          <div id="blurControlArea">
+            <div class="control-line">
+              <span>블러 강도</span>
+              <strong id="blurValue">5</strong>
+            </div>
+            <input type="range" id="blurStrength" min="1" max="15" value="5">
+          </div>
+        </div>
+
+        <div class="editor-canvas-wrap">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" onclick="undoStroke()">↶ 실행 취소</button>
+          <button type="button" onclick="redoStroke()">↷ 다시 실행</button>
+          <button type="button" onclick="restoreOriginal()">원본 복원</button>
+        </div>
+
+        <button type="button" class="primary-btn full-btn editor-save" onclick="applyPhotoEdits()">
+          편집 내용 적용하기
+        </button>
+
+        <div class="editor-warning">
+          ※ 일반 지우개는 흰색으로 덮고, 블러 지우개는 흐리게 처리해요.
+          인쇄된 글자와 필기가 겹친 경우에는 글자도 영향을 받을 수 있어요.
+        </div>
+      </div>
     </div>
 
     <div class="form-group">
@@ -816,14 +927,12 @@ textarea::placeholder,input::placeholder {
 
     <div class="form-group">
       <label>모르는 이유 <span>(선택)</span></label>
-      <textarea id="reason" placeholder="예: 개념을 몰라서, 계산 과정에서 실수해서..."
-        style="min-height:85px"></textarea>
+      <textarea id="reason" placeholder="예: 개념을 몰라서, 계산 과정에서 실수해서..." style="min-height:85px"></textarea>
     </div>
 
     <div class="form-group">
       <label>정답 <span>(선택)</span></label>
-      <textarea id="answer" placeholder="정답을 입력하세요."
-        style="min-height:75px"></textarea>
+      <textarea id="answer" placeholder="정답을 입력하세요." style="min-height:75px"></textarea>
     </div>
 
     <div class="form-group">
@@ -831,31 +940,20 @@ textarea::placeholder,input::placeholder {
       <textarea id="solution" placeholder="문제의 풀이 과정이나 이해한 내용을 기록하세요."></textarea>
     </div>
 
-    <button type="submit" class="primary-btn full-btn">
-      저장하기
-    </button>
-
-    <button type="button" class="outline-btn full-btn"
-      style="margin-top:9px" onclick="showScreen('home')">
-      취소
-    </button>
-
+    <button type="submit" class="primary-btn full-btn">저장하기</button>
+    <button type="button" class="outline-btn full-btn" style="margin-top:9px" onclick="showScreen('home')">취소</button>
   </form>
 </section>
 
-<!-- 문제 모음 -->
 <section id="list" class="screen">
-
   <div class="page-heading">
     <h2>나의 문제 모음</h2>
     <p>과목과 단원별로 문제를 정리해 보세요.</p>
   </div>
 
-  <input class="search-box" id="searchInput"
-    placeholder="🔍 문제, 단원, 출처 검색">
+  <input class="search-box" id="searchInput" placeholder="🔍 문제, 단원, 출처 검색">
 
   <div class="filter-label">과목 선택</div>
-
   <div class="filter-row" id="subjectFilters">
     <button class="filter-btn selected" data-filter="전체">전체</button>
     <button class="filter-btn" data-filter="국어">국어</button>
@@ -868,7 +966,6 @@ textarea::placeholder,input::placeholder {
   </div>
 
   <div class="filter-label">복습 상태</div>
-
   <div class="filter-row" id="statusFilters">
     <button class="filter-btn selected" data-filter="전체">모든 상태</button>
     <button class="filter-btn" data-filter="복습 전">복습 전</button>
@@ -877,7 +974,6 @@ textarea::placeholder,input::placeholder {
   </div>
 
   <div class="filter-label">정렬 방식</div>
-
   <div class="filter-row" id="sortFilters">
     <button class="filter-btn selected" data-sort="date">최신순</button>
     <button class="filter-btn" data-sort="subject">과목별</button>
@@ -885,12 +981,9 @@ textarea::placeholder,input::placeholder {
   </div>
 
   <div id="allQuestions"></div>
-
 </section>
 
-<!-- 복습 -->
 <section id="review" class="screen">
-
   <div class="page-heading">
     <h2>다시 풀어보기</h2>
     <p>아직 이해하지 못한 문제를 다시 확인해 보세요.</p>
@@ -901,18 +994,13 @@ textarea::placeholder,input::placeholder {
       <span>복습이 필요한 문제</span>
       <span id="reviewCount">0개</span>
     </div>
-    <div class="progress-desc">
-      문제를 먼저 풀어본 뒤 정답과 풀이를 확인해 보세요.
-    </div>
+    <div class="progress-desc">문제를 먼저 풀어본 뒤 정답과 풀이를 확인해 보세요.</div>
   </div>
 
   <div id="reviewQuestions"></div>
-
 </section>
 
-<!-- 문제 상세 -->
 <section id="detail" class="screen">
-
   <div class="page-heading">
     <h2>문제 풀어보기</h2>
     <p>먼저 스스로 풀어보고 필요한 내용을 확인하세요.</p>
@@ -931,16 +1019,10 @@ textarea::placeholder,input::placeholder {
     <div class="source-text" id="detailSourceText"></div>
   </div>
 
-  <div class="section-title">
-    <h3>문제 확인 후 열어보기</h3>
-  </div>
-
+  <div class="section-title"><h3>문제 확인 후 열어보기</h3></div>
   <div id="revealArea"></div>
 
-  <div class="section-title">
-    <h3>복습 상태</h3>
-  </div>
-
+  <div class="section-title"><h3>복습 상태</h3></div>
   <div class="detail-status" id="detailStatus">
     <button class="status-option" data-status="복습 전">복습 전</button>
     <button class="status-option" data-status="복습 중">복습 중</button>
@@ -952,15 +1034,10 @@ textarea::placeholder,input::placeholder {
     <button class="outline-btn" onclick="deleteCurrent()">삭제하기</button>
   </div>
 
-  <button class="primary-btn full-btn" onclick="backFromDetail()">
-    목록으로 돌아가기
-  </button>
-
+  <button class="primary-btn full-btn" onclick="backFromDetail()">목록으로 돌아가기</button>
 </section>
 
-<!-- 설정 -->
 <section id="settings" class="screen">
-
   <div class="page-heading">
     <h2>설정</h2>
     <p>나의 오답노트를 관리해요.</p>
@@ -969,19 +1046,14 @@ textarea::placeholder,input::placeholder {
   <div class="settings-card">
     <h3>💾 데이터 백업</h3>
     <p>저장한 문제와 사진을 JSON 파일로 내려받을 수 있어요. 기기를 바꾸거나 브라우저 데이터를 삭제하기 전에 백업해 주세요.</p>
-    <button class="primary-btn full-btn" onclick="exportData()">
-      데이터 백업하기
-    </button>
+    <button class="primary-btn full-btn" onclick="exportData()">데이터 백업하기</button>
   </div>
 
   <div class="settings-card">
     <h3>📂 데이터 복원</h3>
     <p>백업 파일을 불러옵니다. 현재 저장된 문제는 백업 파일의 내용으로 교체됩니다.</p>
     <input type="file" id="importInput" accept=".json,application/json">
-    <button class="outline-btn full-btn" style="margin-top:10px"
-      onclick="document.getElementById('importInput').click()">
-      백업 파일 불러오기
-    </button>
+    <button class="outline-btn full-btn" style="margin-top:10px" onclick="document.getElementById('importInput').click()">백업 파일 불러오기</button>
   </div>
 
   <div class="settings-card">
@@ -995,46 +1067,24 @@ textarea::placeholder,input::placeholder {
 
   <div class="settings-card">
     <h3>오답노트</h3>
-    <p>Version 2.1<br>나의 문제를 모으고, 다시 이해하는 공간.</p>
+    <p>Version 3.0<br>나의 문제를 모으고, 다시 이해하는 공간.</p>
   </div>
-
 </section>
 
 </main>
 
 <nav class="bottom-nav">
-
-  <button class="nav-item active" data-screen="home">
-    <span class="nav-icon">⌂</span>
-    홈
-  </button>
-
-  <button class="nav-item" data-screen="list">
-    <span class="nav-icon">▤</span>
-    문제 모음
-  </button>
-
+  <button class="nav-item active" data-screen="home"><span class="nav-icon">⌂</span>홈</button>
+  <button class="nav-item" data-screen="list"><span class="nav-icon">▤</span>문제 모음</button>
   <button class="add-nav" onclick="prepareAdd()">+</button>
-
-  <button class="nav-item" data-screen="review">
-    <span class="nav-icon">↻</span>
-    복습
-  </button>
-
-  <button class="nav-item" data-screen="settings">
-    <span class="nav-icon">⚙</span>
-    설정
-  </button>
-
+  <button class="nav-item" data-screen="review"><span class="nav-icon">↻</span>복습</button>
+  <button class="nav-item" data-screen="settings"><span class="nav-icon">⚙</span>설정</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
-
-/* =========================
-   1. 데이터 관리
-========================= */
+/* 1. 데이터 관리 */
 
 const STORAGE_KEY = "wrong-note-app-v1";
 
@@ -1049,10 +1099,17 @@ try {
 
 questions = questions.map(q => ({
   source:"",
-  ...q
+  unit:"",
+  reason:"",
+  answer:"",
+  solution:"",
+  originalImage:q.image || "",
+  ...q,
+  originalImage:q.originalImage || q.image || ""
 }));
 
 let selectedImage = "";
+let originalImage = "";
 let currentId = null;
 let editingId = null;
 let currentSubjectFilter = "전체";
@@ -1071,8 +1128,7 @@ function saveData() {
 }
 
 function makeId() {
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,8);
+  return Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 }
 
 function dateString(date) {
@@ -1081,11 +1137,7 @@ function dateString(date) {
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
@@ -1093,31 +1145,20 @@ function toast(message) {
   const el = document.getElementById("toast");
   el.textContent = message;
   el.style.display = "block";
-
   clearTimeout(window.toastTimer);
-
   window.toastTimer = setTimeout(() => {
     el.style.display = "none";
   },2200);
 }
 
-/* =========================
-   2. 화면 이동
-========================= */
+/* 2. 화면 이동 */
 
 function showScreen(name) {
-
-  document.querySelectorAll(".screen").forEach(el => {
-    el.classList.remove("active");
-  });
-
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
   document.getElementById(name).classList.add("active");
 
   document.querySelectorAll(".nav-item").forEach(el => {
-    el.classList.toggle(
-      "active",
-      el.dataset.screen === name
-    );
+    el.classList.toggle("active",el.dataset.screen === name);
   });
 
   if(name === "home") renderHome();
@@ -1128,9 +1169,7 @@ function showScreen(name) {
 }
 
 document.querySelectorAll(".nav-item").forEach(btn => {
-  btn.addEventListener("click",() => {
-    showScreen(btn.dataset.screen);
-  });
+  btn.addEventListener("click",() => showScreen(btn.dataset.screen));
 });
 
 function prepareAdd() {
@@ -1138,13 +1177,269 @@ function prepareAdd() {
   showScreen("add");
 }
 
-/* =========================
-   3. 사진 처리
-========================= */
+/* 3. 사진 편집기 */
 
-document.getElementById("photoInput")
-.addEventListener("change",function(e) {
+const editorCanvas = document.getElementById("editorCanvas");
+const editorCtx = editorCanvas.getContext("2d");
 
+let editorImage = new Image();
+let editorReady = false;
+let editorTool = "white";
+let brushSize = 25;
+let blurStrength = 5;
+let strokes = [];
+let redoStrokes = [];
+let currentStroke = null;
+let isDrawing = false;
+
+function openPhotoEditor(data, original) {
+  originalImage = original || data;
+  selectedImage = data;
+  strokes = [];
+  redoStrokes = [];
+  currentStroke = null;
+  editorReady = false;
+
+  const box = document.getElementById("editorBox");
+  box.style.display = "block";
+
+  editorImage = new Image();
+
+  editorImage.onload = function() {
+    const maxSize = 1400;
+    let width = editorImage.naturalWidth;
+    let height = editorImage.naturalHeight;
+
+    if(width > maxSize || height > maxSize) {
+      const ratio = Math.min(maxSize / width,maxSize / height);
+      width = Math.round(width * ratio);
+      height = Math.round(height * ratio);
+    }
+
+    editorCanvas.width = width;
+    editorCanvas.height = height;
+    editorReady = true;
+
+    renderEditor();
+    updateEditorPreview();
+  };
+
+  editorImage.onerror = function() {
+    toast("편집할 사진을 불러오지 못했어요.");
+  };
+
+  editorImage.src = data;
+}
+
+function updateEditorPreview() {
+  const preview = document.getElementById("imagePreview");
+  preview.src = selectedImage;
+  preview.style.display = "block";
+  document.getElementById("removePhoto").style.display = "inline-block";
+}
+
+function drawStroke(ctx, stroke) {
+  if(!stroke.points.length) return;
+
+  ctx.save();
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = stroke.size;
+
+  if(stroke.tool === "white") {
+    ctx.strokeStyle = "#ffffff";
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+
+    const first = stroke.points[0];
+    ctx.moveTo(first.x,first.y);
+
+    if(stroke.points.length === 1) {
+      ctx.arc(first.x,first.y,stroke.size/2,0,Math.PI*2);
+      ctx.fill();
+    } else {
+      for(let i=1;i<stroke.points.length;i++) {
+        ctx.lineTo(stroke.points[i].x,stroke.points[i].y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  if(stroke.tool === "blur") {
+    const temp = document.createElement("canvas");
+    temp.width = editorCanvas.width;
+    temp.height = editorCanvas.height;
+
+    const tempCtx = temp.getContext("2d");
+    tempCtx.drawImage(editorCanvas,0,0);
+
+    ctx.save();
+    ctx.beginPath();
+
+    const first = stroke.points[0];
+    ctx.moveTo(first.x,first.y);
+
+    if(stroke.points.length === 1) {
+      ctx.arc(first.x,first.y,stroke.size/2,0,Math.PI*2);
+    } else {
+      for(let i=1;i<stroke.points.length;i++) {
+        ctx.lineTo(stroke.points[i].x,stroke.points[i].y);
+      }
+    }
+
+    ctx.lineWidth = stroke.size;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.stroke();
+    ctx.clip();
+
+    ctx.filter = `blur(${stroke.strength}px)`;
+    ctx.drawImage(temp,0,0);
+    ctx.filter = "none";
+    ctx.restore();
+  }
+
+  ctx.restore();
+}
+
+function renderEditor() {
+  if(!editorReady) return;
+
+  editorCtx.clearRect(0,0,editorCanvas.width,editorCanvas.height);
+  editorCtx.drawImage(editorImage,0,0,editorCanvas.width,editorCanvas.height);
+
+  strokes.forEach(stroke => drawStroke(editorCtx,stroke));
+
+  if(currentStroke) drawStroke(editorCtx,currentStroke);
+}
+
+function canvasPoint(event) {
+  const rect = editorCanvas.getBoundingClientRect();
+
+  return {
+    x:(event.clientX - rect.left) * editorCanvas.width / rect.width,
+    y:(event.clientY - rect.top) * editorCanvas.height / rect.height
+  };
+}
+
+editorCanvas.addEventListener("pointerdown",function(event) {
+  if(!editorReady) return;
+
+  event.preventDefault();
+  editorCanvas.setPointerCapture(event.pointerId);
+
+  isDrawing = true;
+
+  currentStroke = {
+    tool:editorTool,
+    size:brushSize,
+    strength:blurStrength,
+    points:[canvasPoint(event)]
+  };
+
+  renderEditor();
+});
+
+editorCanvas.addEventListener("pointermove",function(event) {
+  if(!isDrawing || !currentStroke) return;
+
+  event.preventDefault();
+  currentStroke.points.push(canvasPoint(event));
+  renderEditor();
+});
+
+function finishStroke() {
+  if(!isDrawing || !currentStroke) return;
+
+  isDrawing = false;
+  strokes.push(currentStroke);
+  currentStroke = null;
+  redoStrokes = [];
+  renderEditor();
+}
+
+editorCanvas.addEventListener("pointerup",finishStroke);
+editorCanvas.addEventListener("pointercancel",finishStroke);
+editorCanvas.addEventListener("lostpointercapture",finishStroke);
+
+function setTool(tool) {
+  editorTool = tool;
+
+  document.getElementById("whiteTool").classList.toggle("active",tool === "white");
+  document.getElementById("blurTool").classList.toggle("active",tool === "blur");
+
+  document.getElementById("blurControlArea").style.display =
+    tool === "blur" ? "block" : "none";
+}
+
+document.getElementById("brushSize").addEventListener("input",function() {
+  brushSize = Number(this.value);
+  document.getElementById("brushValue").textContent = brushSize;
+});
+
+document.getElementById("blurStrength").addEventListener("input",function() {
+  blurStrength = Number(this.value);
+  document.getElementById("blurValue").textContent = blurStrength;
+});
+
+function undoStroke() {
+  if(currentStroke) {
+    currentStroke = null;
+    isDrawing = false;
+  }
+
+  if(!strokes.length) {
+    toast("취소할 작업이 없어요.");
+    renderEditor();
+    return;
+  }
+
+  redoStrokes.push(strokes.pop());
+  renderEditor();
+}
+
+function redoStroke() {
+  if(!redoStrokes.length) {
+    toast("다시 실행할 작업이 없어요.");
+    return;
+  }
+
+  strokes.push(redoStrokes.pop());
+  renderEditor();
+}
+
+function restoreOriginal() {
+  if(!editorReady) return;
+
+  if(!confirm("사진을 처음 상태로 되돌릴까요?")) return;
+
+  strokes = [];
+  redoStrokes = [];
+  currentStroke = null;
+  renderEditor();
+  toast("원본 사진으로 되돌렸어요.");
+}
+
+function applyPhotoEdits() {
+  if(!editorReady) {
+    toast("사진을 불러오는 중이에요.");
+    return;
+  }
+
+  finishStroke();
+
+  try {
+    selectedImage = editorCanvas.toDataURL("image/jpeg",0.78);
+    updateEditorPreview();
+    toast("사진 편집 내용을 적용했어요.");
+  } catch(e) {
+    toast("사진을 저장하지 못했어요.");
+  }
+}
+
+/* 사진 파일 불러오기 */
+
+document.getElementById("photoInput").addEventListener("change",function(e) {
   const file = e.target.files[0];
   if(!file) return;
 
@@ -1156,21 +1451,15 @@ document.getElementById("photoInput")
   const reader = new FileReader();
 
   reader.onload = function(event) {
-
     const img = new Image();
 
     img.onload = function() {
-
       const maxSize = 1400;
       let width = img.width;
       let height = img.height;
 
       if(width > maxSize || height > maxSize) {
-        const ratio = Math.min(
-          maxSize / width,
-          maxSize / height
-        );
-
+        const ratio = Math.min(maxSize / width,maxSize / height);
         width = Math.round(width * ratio);
         height = Math.round(height * ratio);
       }
@@ -1179,26 +1468,16 @@ document.getElementById("photoInput")
       canvas.width = width;
       canvas.height = height;
 
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img,0,0,width,height);
+      canvas.getContext("2d").drawImage(img,0,0,width,height);
 
-      selectedImage = canvas.toDataURL("image/jpeg",0.78);
+      const compressed = canvas.toDataURL("image/jpeg",0.78);
+      originalImage = compressed;
 
-      const preview = document.getElementById("imagePreview");
-
-      preview.src = selectedImage;
-      preview.style.display = "block";
-
-      document.getElementById("removePhoto").style.display =
-        "inline-block";
-
-      toast("사진을 첨부했어요.");
+      openPhotoEditor(compressed,compressed);
+      toast("사진을 불러왔어요. 손가락으로 편집해 보세요.");
     };
 
-    img.onerror = function() {
-      toast("사진을 불러오지 못했어요.");
-    };
-
+    img.onerror = () => toast("사진을 불러오지 못했어요.");
     img.src = event.target.result;
   };
 
@@ -1206,34 +1485,43 @@ document.getElementById("photoInput")
 });
 
 function removeImage() {
-
   selectedImage = "";
+  originalImage = "";
+  editorReady = false;
+  strokes = [];
+  redoStrokes = [];
+  currentStroke = null;
 
   document.getElementById("photoInput").value = "";
   document.getElementById("imagePreview").src = "";
   document.getElementById("imagePreview").style.display = "none";
   document.getElementById("removePhoto").style.display = "none";
+  document.getElementById("editorBox").style.display = "none";
+
+  editorCanvas.width = 0;
+  editorCanvas.height = 0;
 }
 
-/* =========================
-   4. 문제 저장 및 수정
-========================= */
+/* 4. 문제 저장 및 수정 */
 
 function resetForm() {
-
   document.getElementById("questionForm").reset();
-
   removeImage();
 
   editingId = null;
 
-  document.getElementById("formTitle").textContent =
-    "문제 저장하기";
+  document.getElementById("formTitle").textContent = "문제 저장하기";
+
+  setTool("white");
+  brushSize = 25;
+  blurStrength = 5;
+  document.getElementById("brushSize").value = 25;
+  document.getElementById("blurStrength").value = 5;
+  document.getElementById("brushValue").textContent = "25";
+  document.getElementById("blurValue").textContent = "5";
 }
 
-document.getElementById("questionForm")
-.addEventListener("submit",function(e) {
-
+document.getElementById("questionForm").addEventListener("submit",function(e) {
   e.preventDefault();
 
   const subject = document.getElementById("subject").value;
@@ -1249,24 +1537,22 @@ document.getElementById("questionForm")
     return;
   }
 
+  // 편집 중인 사진도 저장에 반영
+  if(editorReady && strokes.length) {
+    selectedImage = editorCanvas.toDataURL("image/jpeg",0.78);
+  }
+
   if(editingId) {
-
     const index = questions.findIndex(q => q.id === editingId);
-
     if(index === -1) return;
 
     const old = questions[index];
 
     questions[index] = {
       ...old,
-      subject,
-      unit,
-      source,
-      question,
-      reason,
-      answer,
-      solution,
+      subject,unit,source,question,reason,answer,solution,
       image:selectedImage,
+      originalImage:originalImage || selectedImage,
       updatedAt:new Date().toISOString()
     };
 
@@ -1277,23 +1563,15 @@ document.getElementById("questionForm")
 
     currentId = editingId;
     editingId = null;
-
     toast("문제를 수정했어요.");
-
     showDetail(currentId);
 
   } else {
-
     const newQuestion = {
       id:makeId(),
-      subject,
-      unit,
-      source,
-      question,
-      reason,
-      answer,
-      solution,
+      subject,unit,source,question,reason,answer,solution,
       image:selectedImage,
+      originalImage:originalImage || selectedImage,
       status:"복습 전",
       createdAt:new Date().toISOString(),
       updatedAt:new Date().toISOString()
@@ -1307,56 +1585,40 @@ document.getElementById("questionForm")
     }
 
     toast("문제를 저장했어요!");
-
     resetForm();
     showScreen("home");
   }
 });
 
-/* =========================
-   5. 공통 카드
-========================= */
+/* 5. 공통 카드 */
 
 function statusClass(status) {
-
   if(status === "복습 중") return "studying";
   if(status === "이해 완료") return "done";
-
   return "";
 }
 
 function questionCard(q) {
-
   const preview = q.question
-    ? escapeHTML(q.question.slice(0,75)) +
-      (q.question.length > 75 ? "..." : "")
+    ? escapeHTML(q.question.slice(0,75)) + (q.question.length > 75 ? "..." : "")
     : "사진으로 저장한 문제";
 
   return `
     <div class="question-card">
-
       <div class="card-top">
         <span class="subject-tag">${escapeHTML(q.subject)}</span>
-        <span class="status ${statusClass(q.status)}">
-          ${escapeHTML(q.status)}
-        </span>
+        <span class="status ${statusClass(q.status)}">${escapeHTML(q.status)}</span>
       </div>
 
       <div class="question-title">${preview}</div>
-
       ${q.unit ? `<div class="question-preview">📚 ${escapeHTML(q.unit)}</div>` : ""}
-
       ${q.source ? `<div class="question-preview">📖 ${escapeHTML(q.source)}</div>` : ""}
-
       ${q.image ? `<div class="question-preview">📷 사진 첨부됨</div>` : ""}
 
       <div class="card-bottom">
         <span class="card-date">${dateString(q.createdAt)}</span>
-        <button class="mini-btn" onclick="showDetail('${q.id}')">
-          문제 풀기 →
-        </button>
+        <button class="mini-btn" onclick="showDetail('${q.id}')">문제 풀기 →</button>
       </div>
-
     </div>
   `;
 }
@@ -1371,123 +1633,66 @@ function emptyHTML(title,desc) {
   `;
 }
 
-/* =========================
-   6. 홈 화면
-========================= */
+/* 6. 홈 화면 */
 
 function renderHome() {
-
   const total = questions.length;
-
-  const before = questions.filter(
-    q => q.status === "복습 전"
-  ).length;
-
-  const done = questions.filter(
-    q => q.status === "이해 완료"
-  ).length;
-
-  const studying = questions.filter(
-    q => q.status === "복습 중"
-  ).length;
-
+  const before = questions.filter(q => q.status === "복습 전").length;
+  const done = questions.filter(q => q.status === "이해 완료").length;
+  const studying = questions.filter(q => q.status === "복습 중").length;
   const rate = total ? Math.round(done / total * 100) : 0;
 
-  document.getElementById("totalCount").innerHTML =
-    `${total}<span class="unit">개</span>`;
-
-  document.getElementById("beforeCount").innerHTML =
-    `${before}<span class="unit">개</span>`;
-
-  document.getElementById("doneCount").innerHTML =
-    `${done}<span class="unit">개</span>`;
-
-  document.getElementById("progressText").textContent =
-    rate + "%";
-
-  document.getElementById("progressFill").style.width =
-    rate + "%";
+  document.getElementById("totalCount").innerHTML = `${total}<span class="unit">개</span>`;
+  document.getElementById("beforeCount").innerHTML = `${before}<span class="unit">개</span>`;
+  document.getElementById("doneCount").innerHTML = `${done}<span class="unit">개</span>`;
+  document.getElementById("progressText").textContent = rate + "%";
+  document.getElementById("progressFill").style.width = rate + "%";
 
   document.getElementById("progressDesc").textContent =
-    total
-      ? `복습 중 ${studying}개 · 이해 완료 ${done}개`
-      : "첫 번째 문제를 저장해 보세요!";
+    total ? `복습 중 ${studying}개 · 이해 완료 ${done}개` : "첫 번째 문제를 저장해 보세요!";
 
   document.getElementById("recentList").innerHTML =
-    questions.length
-      ? questions.slice(0,3).map(questionCard).join("")
-      : emptyHTML("아직 저장한 문제가 없어요.","문제를 저장해 보세요!");
+    questions.length ? questions.slice(0,3).map(questionCard).join("") :
+    emptyHTML("아직 저장한 문제가 없어요.","문제를 저장해 보세요!");
 
-  const review = questions.filter(
-    q => q.status !== "이해 완료"
-  );
+  const review = questions.filter(q => q.status !== "이해 완료");
 
   document.getElementById("reviewList").innerHTML =
-    review.length
-      ? review.slice(0,3).map(questionCard).join("")
-      : emptyHTML("복습할 문제가 없어요.","모든 문제를 이해했어요!");
+    review.length ? review.slice(0,3).map(questionCard).join("") :
+    emptyHTML("복습할 문제가 없어요.","모든 문제를 이해했어요!");
 }
 
-/* =========================
-   7. 과목 및 단원별 목록
-========================= */
+/* 7. 과목 및 단원별 목록 */
 
 function renderList() {
-
-  const keyword = document.getElementById("searchInput")
-    .value.trim().toLowerCase();
+  const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
 
   let filtered = questions.filter(q => {
-
-    const subjectMatch =
-      currentSubjectFilter === "전체" ||
-      q.subject === currentSubjectFilter;
-
-    const statusMatch =
-      currentStatusFilter === "전체" ||
-      q.status === currentStatusFilter;
+    const subjectMatch = currentSubjectFilter === "전체" || q.subject === currentSubjectFilter;
+    const statusMatch = currentStatusFilter === "전체" || q.status === currentStatusFilter;
 
     const searchText = [
-      q.subject,
-      q.unit,
-      q.source,
-      q.question,
-      q.reason,
-      q.answer,
-      q.solution
+      q.subject,q.unit,q.source,q.question,q.reason,q.answer,q.solution
     ].join(" ").toLowerCase();
 
-    return subjectMatch &&
-      statusMatch &&
-      searchText.includes(keyword);
+    return subjectMatch && statusMatch && searchText.includes(keyword);
   });
 
   if(currentSort === "date") {
-
-    filtered.sort((a,b) =>
-      new Date(b.createdAt) - new Date(a.createdAt)
-    );
+    filtered.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 
     document.getElementById("allQuestions").innerHTML =
-      filtered.length
-        ? filtered.map(questionCard).join("")
-        : emptyHTML("해당하는 문제가 없어요.","검색어나 필터를 변경해 보세요.");
-
+      filtered.length ? filtered.map(questionCard).join("") :
+      emptyHTML("해당하는 문제가 없어요.","검색어나 필터를 변경해 보세요.");
     return;
   }
 
+  const subjects = ["국어","수학","영어","사회","과학","한국사","기타"];
+  let html = "";
+
   if(currentSort === "subject") {
-
-    const subjects = [
-      "국어","수학","영어","사회","과학","한국사","기타"
-    ];
-
-    let html = "";
-
     subjects.forEach(subject => {
-
       const group = filtered.filter(q => q.subject === subject);
-
       if(!group.length) return;
 
       html += `
@@ -1498,27 +1703,11 @@ function renderList() {
         ${group.map(questionCard).join("")}
       `;
     });
-
-    document.getElementById("allQuestions").innerHTML =
-      html || emptyHTML("해당하는 문제가 없어요.","다른 조건을 선택해 보세요.");
-
-    return;
   }
 
   if(currentSort === "unit") {
-
-    let html = "";
-
-    const subjects = [
-      "국어","수학","영어","사회","과학","한국사","기타"
-    ];
-
     subjects.forEach(subject => {
-
-      const subjectGroup = filtered.filter(
-        q => q.subject === subject
-      );
-
+      const subjectGroup = filtered.filter(q => q.subject === subject);
       if(!subjectGroup.length) return;
 
       html += `
@@ -1528,17 +1717,11 @@ function renderList() {
         </div>
       `;
 
-      const units = [...new Set(
-        subjectGroup.map(q => q.unit || "단원 미분류")
-      )];
-
+      const units = [...new Set(subjectGroup.map(q => q.unit || "단원 미분류"))];
       units.sort((a,b) => a.localeCompare(b,"ko"));
 
       units.forEach(unit => {
-
-        const group = subjectGroup.filter(
-          q => (q.unit || "단원 미분류") === unit
-        );
+        const group = subjectGroup.filter(q => (q.unit || "단원 미분류") === unit);
 
         html += `
           <div class="subgroup-heading">
@@ -1549,95 +1732,61 @@ function renderList() {
         `;
       });
     });
-
-    document.getElementById("allQuestions").innerHTML =
-      html || emptyHTML("해당하는 문제가 없어요.","다른 조건을 선택해 보세요.");
   }
+
+  document.getElementById("allQuestions").innerHTML =
+    html || emptyHTML("해당하는 문제가 없어요.","다른 조건을 선택해 보세요.");
 }
 
-document.getElementById("searchInput")
-.addEventListener("input",renderList);
+document.getElementById("searchInput").addEventListener("input",renderList);
 
-document.querySelectorAll("#subjectFilters .filter-btn")
-.forEach(btn => {
-
+document.querySelectorAll("#subjectFilters .filter-btn").forEach(btn => {
   btn.addEventListener("click",() => {
-
     currentSubjectFilter = btn.dataset.filter;
-
-    document.querySelectorAll("#subjectFilters .filter-btn")
-      .forEach(b => b.classList.remove("selected"));
-
+    document.querySelectorAll("#subjectFilters .filter-btn").forEach(b => b.classList.remove("selected"));
     btn.classList.add("selected");
-
     renderList();
   });
 });
 
-document.querySelectorAll("#statusFilters .filter-btn")
-.forEach(btn => {
-
+document.querySelectorAll("#statusFilters .filter-btn").forEach(btn => {
   btn.addEventListener("click",() => {
-
     currentStatusFilter = btn.dataset.filter;
-
-    document.querySelectorAll("#statusFilters .filter-btn")
-      .forEach(b => b.classList.remove("selected"));
-
+    document.querySelectorAll("#statusFilters .filter-btn").forEach(b => b.classList.remove("selected"));
     btn.classList.add("selected");
-
     renderList();
   });
 });
 
-document.querySelectorAll("#sortFilters .filter-btn")
-.forEach(btn => {
-
+document.querySelectorAll("#sortFilters .filter-btn").forEach(btn => {
   btn.addEventListener("click",() => {
-
     currentSort = btn.dataset.sort;
-
-    document.querySelectorAll("#sortFilters .filter-btn")
-      .forEach(b => b.classList.remove("selected"));
-
+    document.querySelectorAll("#sortFilters .filter-btn").forEach(b => b.classList.remove("selected"));
     btn.classList.add("selected");
-
     renderList();
   });
 });
 
-/* =========================
-   8. 복습 화면
-========================= */
+/* 8. 복습 화면 */
 
 function renderReview() {
+  const review = questions.filter(q => q.status !== "이해 완료");
 
-  const review = questions.filter(
-    q => q.status !== "이해 완료"
-  );
-
-  document.getElementById("reviewCount").textContent =
-    review.length + "개";
+  document.getElementById("reviewCount").textContent = review.length + "개";
 
   document.getElementById("reviewQuestions").innerHTML =
-    review.length
-      ? review.map(questionCard).join("")
-      : emptyHTML("복습할 문제가 없어요!","새로운 문제를 저장해 보세요.");
+    review.length ? review.map(questionCard).join("") :
+    emptyHTML("복습할 문제가 없어요!","새로운 문제를 저장해 보세요.");
 }
 
-/* =========================
-   9. 상세 화면
-========================= */
+/* 9. 상세 화면 */
 
 function showDetail(id) {
-
   const q = questions.find(item => item.id === id);
   if(!q) return;
 
   currentId = id;
-
-  previousScreen =
-    document.querySelector(".screen.active")?.id || "list";
+  previousScreen = document.querySelector(".screen.active")?.id || "list";
 
   document.getElementById("detailMeta").textContent =
     `${q.subject} · ${q.unit || "단원 미입력"} · ${dateString(q.createdAt)}`;
@@ -1659,71 +1808,46 @@ function showDetail(id) {
 
   if(q.source) {
     sourceBox.style.display = "block";
-    document.getElementById("detailSourceText").textContent =
-      q.source;
+    document.getElementById("detailSourceText").textContent = q.source;
   } else {
     sourceBox.style.display = "none";
   }
 
   const revealItems = [
-    {
-      title:"💡 모르는 이유",
-      content:q.reason,
-      empty:"아직 기록하지 않았어요."
-    },
-    {
-      title:"✏️ 정답 확인하기",
-      content:q.answer,
-      empty:"아직 정답을 기록하지 않았어요."
-    },
-    {
-      title:"📖 풀이 및 해설",
-      content:q.solution,
-      empty:"아직 풀이를 기록하지 않았어요."
-    }
+    {title:"💡 모르는 이유",content:q.reason,empty:"아직 기록하지 않았어요."},
+    {title:"✏️ 정답 확인하기",content:q.answer,empty:"아직 정답을 기록하지 않았어요."},
+    {title:"📖 풀이 및 해설",content:q.solution,empty:"아직 풀이를 기록하지 않았어요."}
   ];
 
-  document.getElementById("revealArea").innerHTML =
-    revealItems.map((item,index) => `
-      <div class="reveal-card" id="reveal-${index}">
-        <button class="reveal-header"
-          onclick="toggleReveal(${index})">
-          <span>${item.title}</span>
-          <span class="arrow">⌄</span>
-        </button>
-        <div class="reveal-content">${escapeHTML(item.content || item.empty)}</div>
-      </div>
-    `).join("");
+  document.getElementById("revealArea").innerHTML = revealItems.map((item,index) => `
+    <div class="reveal-card" id="reveal-${index}">
+      <button class="reveal-header" onclick="toggleReveal(${index})">
+        <span>${item.title}</span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="reveal-content">${escapeHTML(item.content || item.empty)}</div>
+    </div>
+  `).join("");
 
-  document.querySelectorAll(".reveal-card").forEach(card => {
-    card.classList.remove("open");
-  });
+  document.querySelectorAll(".reveal-card").forEach(card => card.classList.remove("open"));
 
   document.querySelectorAll("#detailStatus button").forEach(btn => {
-    btn.classList.toggle(
-      "selected",
-      btn.dataset.status === q.status
-    );
+    btn.classList.toggle("selected",btn.dataset.status === q.status);
   });
 
   showScreen("detail");
 }
 
 function toggleReveal(index) {
-  const card = document.getElementById("reveal-" + index);
-  card.classList.toggle("open");
+  document.getElementById("reveal-" + index).classList.toggle("open");
 }
 
-document.querySelectorAll("#detailStatus button")
-.forEach(btn => {
-
+document.querySelectorAll("#detailStatus button").forEach(btn => {
   btn.addEventListener("click",() => {
-
     const q = questions.find(item => item.id === currentId);
     if(!q) return;
 
     const previous = q.status;
-
     q.status = btn.dataset.status;
 
     if(!saveData()) {
@@ -1731,25 +1855,19 @@ document.querySelectorAll("#detailStatus button")
       return;
     }
 
-    document.querySelectorAll("#detailStatus button")
-      .forEach(b => b.classList.remove("selected"));
-
+    document.querySelectorAll("#detailStatus button").forEach(b => b.classList.remove("selected"));
     btn.classList.add("selected");
 
     toast("복습 상태를 변경했어요.");
-
     renderHome();
     renderList();
     renderReview();
   });
 });
 
-/* =========================
-   10. 수정하기
-========================= */
+/* 10. 수정하기 */
 
 function editCurrent() {
-
   const q = questions.find(item => item.id === currentId);
   if(!q) return;
 
@@ -1763,35 +1881,24 @@ function editCurrent() {
   document.getElementById("answer").value = q.answer || "";
   document.getElementById("solution").value = q.solution || "";
 
-  selectedImage = q.image || "";
-
-  if(selectedImage) {
-    document.getElementById("imagePreview").src = selectedImage;
-    document.getElementById("imagePreview").style.display = "block";
-    document.getElementById("removePhoto").style.display = "inline-block";
+  if(q.image) {
+    originalImage = q.originalImage || q.image;
+    openPhotoEditor(q.image,originalImage);
   } else {
     removeImage();
   }
 
-  document.getElementById("formTitle").textContent =
-    "문제 수정하기";
-
+  document.getElementById("formTitle").textContent = "문제 수정하기";
   showScreen("add");
 }
 
-/* =========================
-   11. 삭제하기
-========================= */
+/* 11. 삭제하기 */
 
 function deleteCurrent() {
-
   const index = questions.findIndex(q => q.id === currentId);
-
   if(index === -1) return;
 
-  if(!confirm("이 문제를 삭제할까요?\n삭제한 문제는 복구할 수 없어요.")) {
-    return;
-  }
+  if(!confirm("이 문제를 삭제할까요?\n삭제한 문제는 복구할 수 없어요.")) return;
 
   const deleted = questions.splice(index,1)[0];
 
@@ -1801,86 +1908,61 @@ function deleteCurrent() {
   }
 
   toast("문제를 삭제했어요.");
-
   showScreen(previousScreen === "detail" ? "list" : previousScreen);
 }
 
 function backFromDetail() {
-  if(previousScreen === "detail" || previousScreen === "add") {
-    previousScreen = "list";
-  }
+  if(previousScreen === "detail" || previousScreen === "add") previousScreen = "list";
   showScreen(previousScreen);
 }
 
-/* =========================
-   12. 백업 및 복원
-========================= */
+/* 12. 백업 및 복원 */
 
 function exportData() {
-
   const data = {
     app:"오답노트",
-    version:2,
+    version:3,
     exportedAt:new Date().toISOString(),
     questions:questions
   };
 
-  const blob = new Blob(
-    [JSON.stringify(data,null,2)],
-    {type:"application/json"}
-  );
-
+  const blob = new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
 
   a.href = url;
-  a.download =
-    "오답노트_백업_" +
-    new Date().toISOString().slice(0,10) +
-    ".json";
-
+  a.download = "오답노트_백업_" + new Date().toISOString().slice(0,10) + ".json";
   a.click();
 
-  URL.revokeObjectURL(url);
-
+  setTimeout(() => URL.revokeObjectURL(url),1000);
   toast("백업 파일을 만들었어요.");
 }
 
-document.getElementById("importInput")
-.addEventListener("change",function(e) {
-
+document.getElementById("importInput").addEventListener("change",function(e) {
   const file = e.target.files[0];
   if(!file) return;
 
   const reader = new FileReader();
 
   reader.onload = function(event) {
-
     try {
-
       const data = JSON.parse(event.target.result);
 
-      if(!data || !Array.isArray(data.questions)) {
-        throw new Error("잘못된 백업 파일");
-      }
+      if(!data || !Array.isArray(data.questions)) throw new Error("잘못된 백업 파일");
 
       const valid = data.questions.every(q =>
         q &&
         typeof q.id === "string" &&
         typeof q.subject === "string" &&
         typeof q.question === "string" &&
-        typeof q.image === "string" &&
+        (typeof q.image === "string" || q.image == null) &&
         typeof q.createdAt === "string" &&
         ["복습 전","복습 중","이해 완료"].includes(q.status)
       );
 
-      if(!valid) {
-        throw new Error("잘못된 데이터");
-      }
+      if(!valid) throw new Error("잘못된 데이터");
 
-      if(!confirm(
-        "현재 저장된 문제가 백업 파일의 내용으로 교체됩니다. 계속할까요?"
-      )) {
+      if(!confirm("현재 저장된 문제가 백업 파일의 내용으로 교체됩니다. 계속할까요?")) {
         e.target.value = "";
         return;
       }
@@ -1893,7 +1975,9 @@ document.getElementById("importInput")
         reason:"",
         answer:"",
         solution:"",
-        ...q
+        ...q,
+        image:q.image || "",
+        originalImage:q.originalImage || q.image || ""
       }));
 
       if(!saveData()) {
@@ -1914,20 +1998,17 @@ document.getElementById("importInput")
   reader.readAsText(file);
 });
 
-/* =========================
-   13. 첫 실행
-========================= */
+/* 13. 첫 실행 */
 
 renderHome();
 
 </script>
 
-<!-- PWA 서비스 워커 연결 -->
 <script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
+  window.addEventListener("load",() => {
     navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("앱 설치 설정 오류:", error));
+      .catch(error => console.error("앱 설치 설정 오류:",error));
   });
 }
 </script>
