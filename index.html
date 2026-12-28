@@ -4,8 +4,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f7f4ef">
+<meta name="theme-color" content="#8c9b83">
+<meta name="description" content="나의 문제를 모으고 다시 이해하는 오답노트">
+
 <title>오답노트</title>
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
@@ -372,12 +377,6 @@ textarea::placeholder,input::placeholder {
   color:#b6b8b1;
 }
 
-.form-row {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
 .photo-box {
   background:white;
   border:1.5px dashed #cbd2c5;
@@ -417,7 +416,7 @@ textarea::placeholder,input::placeholder {
   font-size:11px;
 }
 
-/* 목록 화면 */
+/* 목록 */
 
 .search-box {
   margin-bottom:12px;
@@ -601,21 +600,6 @@ textarea::placeholder,input::placeholder {
   margin:15px 0;
 }
 
-.toast {
-  position:fixed;
-  bottom:91px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#343b32;
-  color:white;
-  padding:12px 20px;
-  border-radius:30px;
-  font-size:12px;
-  z-index:30;
-  display:none;
-  white-space:nowrap;
-}
-
 /* 설정 */
 
 .settings-card {
@@ -634,6 +618,21 @@ textarea::placeholder,input::placeholder {
   font-size:11px;
   color:var(--sub);
   line-height:1.7;
+}
+
+.toast {
+  position:fixed;
+  bottom:91px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#343b32;
+  color:white;
+  padding:12px 20px;
+  border-radius:30px;
+  font-size:12px;
+  z-index:30;
+  display:none;
+  white-space:nowrap;
 }
 
 .bottom-nav {
@@ -805,7 +804,7 @@ textarea::placeholder,input::placeholder {
         <input type="file" id="photoInput" accept="image/*">
       </label>
 
-      <img id="imagePreview">
+      <img id="imagePreview" alt="문제 사진 미리보기">
       <button type="button" class="remove-photo" id="removePhoto"
         onclick="removeImage()">사진 삭제</button>
     </div>
@@ -996,7 +995,7 @@ textarea::placeholder,input::placeholder {
 
   <div class="settings-card">
     <h3>오답노트</h3>
-    <p>Version 2.0<br>나의 문제를 모으고, 다시 이해하는 공간.</p>
+    <p>Version 2.1<br>나의 문제를 모으고, 다시 이해하는 공간.</p>
   </div>
 
 </section>
@@ -1048,7 +1047,6 @@ try {
   questions = [];
 }
 
-// 이전 버전 데이터 호환
 questions = questions.map(q => ({
   source:"",
   ...q
@@ -1557,11 +1555,9 @@ function renderList() {
   }
 }
 
-/* 검색 */
 document.getElementById("searchInput")
 .addEventListener("input",renderList);
 
-/* 과목 필터 */
 document.querySelectorAll("#subjectFilters .filter-btn")
 .forEach(btn => {
 
@@ -1578,7 +1574,6 @@ document.querySelectorAll("#subjectFilters .filter-btn")
   });
 });
 
-/* 상태 필터 */
 document.querySelectorAll("#statusFilters .filter-btn")
 .forEach(btn => {
 
@@ -1595,7 +1590,6 @@ document.querySelectorAll("#statusFilters .filter-btn")
   });
 });
 
-/* 정렬 방식 */
 document.querySelectorAll("#sortFilters .filter-btn")
 .forEach(btn => {
 
@@ -1642,7 +1636,8 @@ function showDetail(id) {
 
   currentId = id;
 
-  previousScreen = document.querySelector(".screen.active")?.id || "list";
+  previousScreen =
+    document.querySelector(".screen.active")?.id || "list";
 
   document.getElementById("detailMeta").textContent =
     `${q.subject} · ${q.unit || "단원 미입력"} · ${dateString(q.createdAt)}`;
@@ -1700,7 +1695,6 @@ function showDetail(id) {
       </div>
     `).join("");
 
-  // 상세 화면에 들어올 때마다 모두 닫기
   document.querySelectorAll(".reveal-card").forEach(card => {
     card.classList.remove("open");
   });
@@ -1715,13 +1709,11 @@ function showDetail(id) {
   showScreen("detail");
 }
 
-/* 정답 및 풀이 열기 */
 function toggleReveal(index) {
   const card = document.getElementById("reveal-" + index);
   card.classList.toggle("open");
 }
 
-/* 상세 화면 복습 상태 */
 document.querySelectorAll("#detailStatus button")
 .forEach(btn => {
 
@@ -1774,11 +1766,9 @@ function editCurrent() {
   selectedImage = q.image || "";
 
   if(selectedImage) {
-
     document.getElementById("imagePreview").src = selectedImage;
     document.getElementById("imagePreview").style.display = "block";
     document.getElementById("removePhoto").style.display = "inline-block";
-
   } else {
     removeImage();
   }
@@ -1930,6 +1920,16 @@ document.getElementById("importInput")
 
 renderHome();
 
+</script>
+
+<!-- PWA 서비스 워커 연결 -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error("앱 설치 설정 오류:", error));
+  });
+}
 </script>
 
 </body>
