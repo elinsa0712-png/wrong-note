@@ -8,18 +8,23 @@
 <meta name="description" content="나의 문제를 모으고 다시 이해하는 오답노트">
 <title>오답노트</title>
 <link rel="manifest" href="./manifest.json">
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 :root{--bg:#f7f4ef;--green:#8c9b83;--dark:#66795e;--light:#edf1e9;--text:#343b32;--sub:#92968e;--line:#ecebe5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;padding-bottom:85px}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
 header{padding:22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:800}.logo span{color:var(--dark)}
+.logo{font-size:23px;font-weight:800}
+.logo span{color:var(--dark)}
 header small{display:block;color:var(--sub);font-size:11px}
 main{max-width:650px;margin:auto;padding:10px 18px 25px}
-.screen{display:none}.screen.active{display:block}
-h2{font-size:21px;margin:12px 0 6px}h3{font-size:15px}
+.screen{display:none}
+.screen.active{display:block}
+h2{font-size:21px;margin:12px 0 6px}
+h3{font-size:15px}
 p,.muted{font-size:12px;color:var(--sub);line-height:1.7}
 button{border:0}
 .primary{background:var(--green);color:white;border-radius:12px;padding:13px;font-weight:700}
@@ -27,11 +32,13 @@ button{border:0}
 .full{width:100%;margin-top:9px}
 input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--text);font-size:13px;margin-top:7px}
 textarea{min-height:90px;resize:vertical;line-height:1.7}
-.field{margin:16px 0}.field label{font-size:12px;font-weight:700}
+.field{margin:16px 0}
+.field label{font-size:12px;font-weight:700}
 .heading{margin:12px 0 20px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
 .stat,.card,.detail,.settings{background:white;border-radius:16px;padding:15px;margin-bottom:10px}
-.stat small{font-size:11px;color:var(--sub)}.stat b{display:block;font-size:23px;margin-top:5px}
+.stat small{font-size:11px;color:var(--sub)}
+.stat b{display:block;font-size:23px;margin-top:5px}
 .progress{height:8px;background:var(--light);border-radius:20px;overflow:hidden;margin:12px 0}
 .progress div{height:100%;background:var(--green)}
 .card{border:1px solid var(--line)}
@@ -46,7 +53,7 @@ textarea{min-height:90px;resize:vertical;line-height:1.7}
 #preview{max-width:100%;max-height:300px;object-fit:contain;display:none;margin:12px auto;border-radius:10px}
 #editor{display:none;background:white;padding:12px;border-radius:16px;margin-top:12px}
 #editCanvas{width:100%;height:auto;display:block;border-radius:8px;touch-action:none;background:#eee}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
 .tools button{padding:11px 4px;border-radius:10px;background:var(--bg);font-size:11px}
 .tools button.active{background:var(--green);color:white}
 .tool-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
@@ -68,99 +75,196 @@ nav .add{background:var(--green);color:white;width:45px;height:45px;border-radiu
 .toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#343b32;color:white;padding:11px 17px;border-radius:25px;font-size:12px;display:none;z-index:20;white-space:nowrap}
 </style>
 </head>
+
 <body>
 <header>
-<div><div class="logo">오답<span>노트.</span></div><small>나의 문제를 모으고, 다시 이해하는 시간</small></div>
+<div>
+<div class="logo">오답<span>노트.</span></div>
+<small>나의 문제를 모으고, 다시 이해하는 시간</small>
+</div>
 <button class="outline" onclick="screen('settings')">⚙</button>
 </header>
+
 <main>
 <section id="home" class="screen active">
-<h2>오늘도 차근차근 📖</h2><p>모르는 문제를 하나씩 이해해 봐요.</p>
+<h2>오늘도 차근차근 📖</h2>
+<p>모르는 문제를 하나씩 이해해 봐요.</p>
+
 <div class="stats">
 <div class="stat"><small>전체 문제</small><b id="total">0</b></div>
 <div class="stat"><small>복습 전</small><b id="before">0</b></div>
 <div class="stat"><small>이해 완료</small><b id="done">0</b></div>
 </div>
-<div class="card"><b>나의 학습 진행률 <span id="rate">0%</span></b><div class="progress"><div id="bar"></div></div><small>문제를 하나씩 이해해 보세요.</small></div>
+
+<div class="card">
+<b>나의 학습 진행률 <span id="rate">0%</span></b>
+<div class="progress"><div id="bar"></div></div>
+<small>문제를 하나씩 이해해 보세요.</small>
+</div>
+
 <button class="primary full" onclick="newQuestion()">＋ 새로운 문제 저장하기</button>
-<h3>최근 저장한 문제</h3><div id="recent"></div>
-<h3>다시 확인할 문제</h3><div id="homeReview"></div>
+<h3>최근 저장한 문제</h3>
+<div id="recent"></div>
+<h3>다시 확인할 문제</h3>
+<div id="homeReview"></div>
 </section>
 
 <section id="add" class="screen">
-<div class="heading"><h2 id="formTitle">문제 저장하기</h2><p>문제를 사진이나 글로 기록해 보세요.</p></div>
+<div class="heading">
+<h2 id="formTitle">문제 저장하기</h2>
+<p>문제를 사진이나 글로 기록해 보세요.</p>
+</div>
+
 <form id="form">
-<div class="field"><label>과목</label><select id="subject"><option>국어</option><option>수학</option><option>영어</option><option>사회</option><option>과학</option><option>한국사</option><option>기타</option></select></div>
-<div class="field"><label>단원</label><input id="unit" placeholder="예: 미분, 경제생활과 선택"></div>
-<div class="field"><label>문제 출처</label><input id="source" placeholder="예: 수능특강 p.35"></div>
+<div class="field">
+<label>과목</label>
+<select id="subject">
+<option>국어</option><option>수학</option><option>영어</option>
+<option>사회</option><option>과학</option><option>한국사</option><option>기타</option>
+</select>
+</div>
+
+<div class="field">
+<label>단원</label>
+<input id="unit" placeholder="예: 미분, 경제생활과 선택">
+</div>
+
+<div class="field">
+<label>문제 출처</label>
+<input id="source" placeholder="예: 수능특강 p.35">
+</div>
+
 <div class="field">
 <label>문제 사진</label>
+
 <div class="photo-actions">
 <button type="button" onclick="document.getElementById('gallery').click()">🖼 갤러리에서 선택</button>
 <button type="button" onclick="document.getElementById('camera').click()">📷 바로 촬영</button>
 </div>
+
 <input hidden type="file" id="gallery" accept="image/*">
 <input hidden type="file" id="camera" accept="image/*" capture="environment">
+
 <img id="preview" alt="사진 미리보기">
+
 <div id="editor">
 <b style="font-size:13px">사진 편집하기</b>
+
 <div class="tools">
 <button type="button" data-tool="erase" class="active" onclick="setTool('erase')">흰색 지우개</button>
 <button type="button" data-tool="blur" onclick="setTool('blur')">블러 지우개</button>
 <button type="button" data-tool="lasso" onclick="setTool('lasso')">올가미 블러</button>
 <button type="button" data-tool="crop" onclick="setTool('crop')">사진 자르기</button>
 </div>
+
 <div class="editor-help" id="toolHelp">손가락으로 필기 부분을 문지르면 흰색으로 덮어요.</div>
+
 <canvas id="editCanvas"></canvas>
+
 <label style="font-size:11px">브러시 크기</label>
 <input id="brushSize" type="range" min="5" max="100" value="28">
+
 <div class="tool-row">
 <button type="button" class="outline" onclick="undo()">↶ 실행 취소</button>
 <button type="button" class="outline" onclick="redo()">↷ 다시 실행</button>
 <button type="button" class="outline" onclick="resetPhoto()">원본으로</button>
 </div>
+
 <div class="tool-row">
 <button type="button" class="outline" onclick="cancelCrop()">자르기 취소</button>
 <button type="button" class="primary" onclick="applyCrop()">자르기 적용</button>
 </div>
+
 <button type="button" class="primary full" onclick="applyPhoto()">편집 내용 적용</button>
-<p class="editor-help">올가미는 영역을 손가락으로 둘러싸면 내부에만 블러가 적용돼요. 블러는 인쇄된 글자도 흐리게 만들 수 있으니 주의해 주세요.</p>
+
+<p class="editor-help">
+올가미는 블러할 영역을 손가락으로 둘러싸면 내부에만 블러가 적용돼요.
+선택 경계선은 편집 화면에만 표시되며 최종 사진에는 저장되지 않아요.
+</p>
 </div>
+
 <button type="button" class="outline full" id="removePhoto" onclick="removeImage()" style="display:none">사진 삭제</button>
 </div>
-<div class="field"><label>문제 내용</label><textarea id="question" placeholder="문제 내용을 입력하세요."></textarea></div>
-<div class="field"><label>모르는 이유</label><textarea id="reason" placeholder="어떤 부분을 몰랐나요?"></textarea></div>
-<div class="field"><label>정답</label><textarea id="answer" placeholder="정답을 입력하세요."></textarea></div>
-<div class="field"><label>풀이 및 해설</label><textarea id="solution" placeholder="풀이 과정을 기록하세요."></textarea></div>
+
+<div class="field">
+<label>문제 내용</label>
+<textarea id="question" placeholder="문제 내용을 입력하세요."></textarea>
+</div>
+
+<div class="field">
+<label>모르는 이유</label>
+<textarea id="reason" placeholder="어떤 부분을 몰랐나요?"></textarea>
+</div>
+
+<div class="field">
+<label>정답</label>
+<textarea id="answer" placeholder="정답을 입력하세요."></textarea>
+</div>
+
+<div class="field">
+<label>풀이 및 해설</label>
+<textarea id="solution" placeholder="풀이 과정을 기록하세요."></textarea>
+</div>
+
 <button class="primary full" type="submit">저장하기</button>
 <button class="outline full" type="button" onclick="screen('home')">취소</button>
 </form>
 </section>
 
 <section id="list" class="screen">
-<h2>나의 문제 모음</h2><p>저장한 문제를 과목과 단원별로 확인해요.</p>
+<h2>나의 문제 모음</h2>
+<p>저장한 문제를 과목과 단원별로 확인해요.</p>
 <input id="search" placeholder="🔍 문제, 단원, 출처 검색">
+
 <div class="filter" id="subjects">
 <button class="active" onclick="filterSubject('전체',this)">전체</button>
-<button onclick="filterSubject('국어',this)">국어</button><button onclick="filterSubject('수학',this)">수학</button><button onclick="filterSubject('영어',this)">영어</button><button onclick="filterSubject('사회',this)">사회</button><button onclick="filterSubject('과학',this)">과학</button><button onclick="filterSubject('한국사',this)">한국사</button><button onclick="filterSubject('기타',this)">기타</button>
+<button onclick="filterSubject('국어',this)">국어</button>
+<button onclick="filterSubject('수학',this)">수학</button>
+<button onclick="filterSubject('영어',this)">영어</button>
+<button onclick="filterSubject('사회',this)">사회</button>
+<button onclick="filterSubject('과학',this)">과학</button>
+<button onclick="filterSubject('한국사',this)">한국사</button>
+<button onclick="filterSubject('기타',this)">기타</button>
 </div>
+
 <div class="filter" id="statuses">
 <button class="active" onclick="filterStatus('전체',this)">전체 상태</button>
-<button onclick="filterStatus('복습 전',this)">복습 전</button><button onclick="filterStatus('복습 중',this)">복습 중</button><button onclick="filterStatus('이해 완료',this)">이해 완료</button>
+<button onclick="filterStatus('복습 전',this)">복습 전</button>
+<button onclick="filterStatus('복습 중',this)">복습 중</button>
+<button onclick="filterStatus('이해 완료',this)">이해 완료</button>
 </div>
+
 <div id="listItems"></div>
 </section>
 
-<section id="review" class="screen"><h2>다시 풀어보기</h2><p>아직 이해하지 못한 문제를 다시 확인해요.</p><div id="reviewItems"></div></section>
+<section id="review" class="screen">
+<h2>다시 풀어보기</h2>
+<p>아직 이해하지 못한 문제를 다시 확인해요.</p>
+<div id="reviewItems"></div>
+</section>
 
 <section id="detailScreen" class="screen">
-<h2>문제 풀어보기</h2><p id="meta"></p>
-<div class="detail"><b>문제</b><div id="detailQuestion"></div><img id="detailImage" style="display:none"></div>
-<div id="detailSource" class="card" style="display:none"></div>
-<h3>문제 확인 후 열어보기</h3><div id="reveals"></div>
-<h3>복습 상태</h3><div class="filter">
-<button onclick="changeStatus('복습 전')">복습 전</button><button onclick="changeStatus('복습 중')">복습 중</button><button onclick="changeStatus('이해 완료')">이해 완료</button>
+<h2>문제 풀어보기</h2>
+<p id="meta"></p>
+
+<div class="detail">
+<b>문제</b>
+<div id="detailQuestion"></div>
+<img id="detailImage" style="display:none">
 </div>
+
+<div id="detailSource" class="card" style="display:none"></div>
+
+<h3>문제 확인 후 열어보기</h3>
+<div id="reveals"></div>
+
+<h3>복습 상태</h3>
+<div class="filter">
+<button onclick="changeStatus('복습 전')">복습 전</button>
+<button onclick="changeStatus('복습 중')">복습 중</button>
+<button onclick="changeStatus('이해 완료')">이해 완료</button>
+</div>
+
 <button class="outline full" onclick="editQuestion()">수정하기</button>
 <button class="outline full" onclick="deleteQuestion()">삭제하기</button>
 <button class="primary full" onclick="screen('list')">목록으로 돌아가기</button>
@@ -168,11 +272,24 @@ nav .add{background:var(--green);color:white;width:45px;height:45px;border-radiu
 
 <section id="settings" class="screen">
 <h2>설정</h2>
-<div class="settings"><h3>💾 데이터 백업</h3><p>문제와 사진을 JSON 파일로 저장해요.</p><button class="primary full" onclick="backup()">백업하기</button></div>
-<div class="settings"><h3>📂 데이터 복원</h3><p>백업 파일의 내용으로 현재 데이터를 교체해요.</p><input type="file" id="restore" accept=".json,application/json"></div>
-<div class="settings"><p>문제는 현재 브라우저에 저장됩니다. 기기 변경 전 백업해 주세요.</p></div>
+<div class="settings">
+<h3>💾 데이터 백업</h3>
+<p>문제와 사진을 JSON 파일로 저장해요.</p>
+<button class="primary full" onclick="backup()">백업하기</button>
+</div>
+
+<div class="settings">
+<h3>📂 데이터 복원</h3>
+<p>백업 파일의 내용으로 현재 데이터를 교체해요.</p>
+<input type="file" id="restore" accept=".json,application/json">
+</div>
+
+<div class="settings">
+<p>문제는 현재 브라우저에 저장됩니다. 기기 변경 전 백업해 주세요.</p>
+</div>
 </section>
 </main>
+
 <nav>
 <button onclick="screen('home')">⌂<br>홈</button>
 <button onclick="screen('list')">▤<br>문제 모음</button>
@@ -180,145 +297,1004 @@ nav .add{background:var(--green);color:white;width:45px;height:45px;border-radiu
 <button onclick="screen('review')">↻<br>복습</button>
 <button onclick="screen('settings')">⚙<br>설정</button>
 </nav>
+
 <div class="toast" id="toast"></div>
 
 <script>
 const KEY="wrong-note-app-v1";
+
 let questions=[];
-try{questions=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){questions=[]}
+try{
+ questions=JSON.parse(localStorage.getItem(KEY))||[];
+}catch(e){
+ questions=[];
+}
+
 if(!Array.isArray(questions))questions=[];
-questions=questions.map(q=>({source:"",unit:"",reason:"",answer:"",solution:"",originalImage:q.image||"",...q}));
+
+questions=questions.map(q=>({
+ source:"",
+ unit:"",
+ reason:"",
+ answer:"",
+ solution:"",
+ originalImage:q.image||"",
+ ...q
+}));
+
 let selectedImage="",originalImage="",editingId=null,currentId=null;
 let subjectFilter="전체",statusFilter="전체";
-function save(){try{localStorage.setItem(KEY,JSON.stringify(questions));return true}catch(e){toast("저장 공간이 부족해요. 사진을 줄여 주세요.");return false}}
-function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display="none",2300)}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function screen(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0);if(id==="home")home();if(id==="list")renderList();if(id==="review")renderReview()}
-function newQuestion(){resetForm();screen("add")}
-function resetForm(){document.getElementById("form").reset();removeImage();editingId=null;document.getElementById("formTitle").textContent="문제 저장하기"}
-function date(s){return new Date(s).toLocaleDateString("ko-KR")}
 
-/* 사진 편집 */
-const canvas=document.getElementById("editCanvas"),ctx=canvas.getContext("2d");
-let baseImage=new Image(),baseData="",strokes=[],redoStrokes=[],tool="erase",drawing=false,currentStroke=null,lassoPoints=[],cropRect=null,cropStart=null,previewImage="";
+function save(){
+ try{
+  localStorage.setItem(KEY,JSON.stringify(questions));
+  return true;
+ }catch(e){
+  toast("저장 공간이 부족해요. 사진을 줄여 주세요.");
+  return false;
+ }
+}
+
+function toast(t){
+ let e=document.getElementById("toast");
+ e.textContent=t;
+ e.style.display="block";
+ clearTimeout(window.tt);
+ window.tt=setTimeout(()=>e.style.display="none",2300);
+}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function screen(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+ if(id==="home")home();
+ if(id==="list")renderList();
+ if(id==="review")renderReview();
+}
+
+function newQuestion(){
+ resetForm();
+ screen("add");
+}
+
+function resetForm(){
+ document.getElementById("form").reset();
+ removeImage();
+ editingId=null;
+ document.getElementById("formTitle").textContent="문제 저장하기";
+}
+
+function date(s){
+ return new Date(s).toLocaleDateString("ko-KR");
+}
+
+/* =========================
+   사진 편집 기능
+========================= */
+
+const canvas=document.getElementById("editCanvas");
+const ctx=canvas.getContext("2d");
+
+let baseImage=new Image();
+let baseData="";
+let strokes=[];
+let redoStrokes=[];
+let tool="erase";
+let drawing=false;
+let currentStroke=null;
+let lassoPoints=[];
+let cropRect=null;
+let cropStart=null;
+
+/* 사진 불러오기 */
+
 function loadPhoto(data,original){
- originalImage=original||data;baseData=data;selectedImage=data;
- baseImage=new Image();baseImage.onload=()=>{
+ originalImage=original||data;
+ baseData=data;
+ selectedImage=data;
+
+ baseImage=new Image();
+
+ baseImage.onload=()=>{
   let scale=Math.min(1,1400/baseImage.width,1400/baseImage.height);
-  canvas.width=Math.round(baseImage.width*scale);canvas.height=Math.round(baseImage.height*scale);
+
+  canvas.width=Math.round(baseImage.width*scale);
+  canvas.height=Math.round(baseImage.height*scale);
+
   baseData=canvas.toDataURL("image/jpeg",.88);
+
+  baseImage=new Image();
+  baseImage.onload=()=>{
+   strokes=[];
+   redoStrokes=[];
+   history=[];
+   future=[];
+   cropRect=null;
+   cropStart=null;
+   lassoPoints=[];
+
+   renderCanvas();
+
+   document.getElementById("editor").style.display="block";
+   document.getElementById("preview").style.display="none";
+   document.getElementById("removePhoto").style.display="block";
+  };
   baseImage.src=baseData;
-  strokes=[];redoStrokes=[];cropRect=null;renderCanvas();
-  document.getElementById("editor").style.display="block";
-  document.getElementById("preview").style.display="none";
-  document.getElementById("removePhoto").style.display="block";
  };
+
  baseImage.src=data;
 }
+
+/* 편집 화면 그리기 */
+
 function renderCanvas(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
- ctx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+
+ if(baseImage.complete&&baseImage.naturalWidth){
+  ctx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+ }
+
  [...strokes,...(currentStroke?[currentStroke]:[])].forEach(s=>{
   if(s.type==="lasso")return;
-  if(s.points.length<1)return;
-  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
-  if(s.type==="erase"){ctx.globalCompositeOperation="source-over";ctx.strokeStyle="#fff";ctx.fillStyle="#fff"}
-  else{ctx.globalCompositeOperation="source-over";ctx.filter="blur("+Math.max(3,s.size*.22)+"px)";ctx.strokeStyle="#777";ctx.fillStyle="#777"}
+  if(!s.points.length)return;
+
+  ctx.save();
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
+
+  if(s.type==="erase"){
+   ctx.globalCompositeOperation="source-over";
+   ctx.strokeStyle="#fff";
+   ctx.fillStyle="#fff";
+   ctx.filter="none";
+  }else{
+   ctx.globalCompositeOperation="source-over";
+   ctx.filter="blur("+Math.max(3,s.size*.22)+"px)";
+   ctx.strokeStyle="#777";
+   ctx.fillStyle="#777";
+  }
+
   ctx.lineWidth=s.size;
-  ctx.beginPath();ctx.moveTo(s.points[0].x,s.points[0].y);
+  ctx.beginPath();
+  ctx.moveTo(s.points[0].x,s.points[0].y);
+
   s.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
-  if(s.points.length===1){ctx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);ctx.fill()}
-  else ctx.stroke();
+
+  if(s.points.length===1){
+   ctx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);
+   ctx.fill();
+  }else{
+   ctx.stroke();
+  }
+
   ctx.restore();
  });
- if(tool==="lasso"&&lassoPoints.length){
-  ctx.save();ctx.filter="none";ctx.strokeStyle="#8c9b83";ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.moveTo(lassoPoints[0].x,lassoPoints[0].y);lassoPoints.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();ctx.restore();
- }
- if(tool==="crop"&&cropRect){
-  ctx.save();ctx.fillStyle="rgba(0,0,0,.35)";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.clearRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.drawImage(baseImage,0,0,canvas.width,canvas.height);strokes.forEach(()=>{});ctx.strokeStyle="#8c9b83";ctx.lineWidth=3;ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);ctx.restore();
- }
-}
-function coords(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-function setTool(t){tool=t;document.querySelectorAll("[data-tool]").forEach(b=>b.classList.toggle("active",b.dataset.tool===t));lassoPoints=[];cropRect=null;
- let help={erase:"손가락으로 문지르면 해당 부분을 흰색으로 덮어요.",blur:"손가락으로 문지르면 해당 부분이 흐려져요.",lasso:"블러할 영역을 손가락으로 한 바퀴 둘러싸세요.",crop:"사진에서 남길 영역을 드래그해 선택하세요."};
- document.getElementById("toolHelp").textContent=help[t];renderCanvas()}
-canvas.addEventListener("pointerdown",e=>{
- if(!baseData)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);let p=coords(e);
- if(tool==="lasso"){lassoPoints=[p];renderCanvas();return}
- if(tool==="crop"){cropStart=p;cropRect={x:p.x,y:p.y,w:0,h:0};renderCanvas();return}
- drawing=true;currentStroke={type:tool,size:+document.getElementById("brushSize").value,points:[p]};renderCanvas()
-});
-canvas.addEventListener("pointermove",e=>{
- if(!drawing&&tool!=="lasso"&&tool!=="crop")return;e.preventDefault();let p=coords(e);
- if(tool==="lasso"&&e.buttons){lassoPoints.push(p);renderCanvas();return}
- if(tool==="crop"&&cropStart&&e.buttons){cropRect={x:Math.min(p.x,cropStart.x),y:Math.min(p.y,cropStart.y),w:Math.abs(p.x-cropStart.x),h:Math.abs(p.y-cropStart.y)};renderCanvas();return}
- if(drawing&&currentStroke){currentStroke.points.push(p);renderCanvas()}
-});
-function finishDraw(){
- if(drawing&&currentStroke){strokes.push(currentStroke);redoStrokes=[];currentStroke=null;drawing=false;renderCanvas()}
-}
-canvas.addEventListener("pointerup",e=>{
- if(tool==="lasso"&&lassoPoints.length>2){applyLasso();lassoPoints=[];return}
- if(tool==="crop")return;finishDraw()
-});
-canvas.addEventListener("pointercancel",finishDraw);
-function applyLasso(){
- let points=lassoPoints.slice();if(points.length<3)return;
- snapshot();
- const temp=document.createElement("canvas");temp.width=canvas.width;temp.height=canvas.height;
- const tc=temp.getContext("2d");tc.filter="blur(9px)";tc.drawImage(canvas,0,0);
- ctx.save();ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.closePath();ctx.clip();ctx.filter="none";ctx.drawImage(temp,0,0);ctx.restore();
- baseData=canvas.toDataURL("image/jpeg",.9);baseImage=new Image();baseImage.onload=()=>{strokes=[];renderCanvas()};baseImage.src=baseData;
- toast("선택한 영역에 블러를 적용했어요.")
-}
-let history=[],future=[];
-function snapshot(){history.push(canvas.toDataURL("image/png"));if(history.length>12)history.shift();future=[]}
-function restoreShot(data){let im=new Image();im.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0);baseData=canvas.toDataURL("image/jpeg",.9);baseImage=new Image();baseImage.src=baseData;strokes=[]};im.src=data}
-function undo(){if(!history.length){if(strokes.length){redoStrokes.push(strokes.pop());renderCanvas()}else toast("되돌릴 내용이 없어요.");return}future.push(canvas.toDataURL("image/png"));restoreShot(history.pop())}
-function redo(){if(redoStrokes.length){strokes.push(redoStrokes.pop());renderCanvas()}else if(future.length)restoreShot(future.pop());else toast("다시 실행할 내용이 없어요.")}
-function applyCrop(){
- if(!cropRect||cropRect.w<10||cropRect.h<10){toast("자를 영역을 먼저 선택해 주세요.");return}
- snapshot();let r=cropRect;
- let temp=document.createElement("canvas");temp.width=Math.round(r.w);temp.height=Math.round(r.h);
- temp.getContext("2d").drawImage(canvas,r.x,r.y,r.w,r.h,0,0,temp.width,temp.height);
- baseData=temp.toDataURL("image/jpeg",.9);baseImage=new Image();baseImage.onload=()=>{canvas.width=baseImage.width;canvas.height=baseImage.height;strokes=[];cropRect=null;renderCanvas();toast("사진을 잘랐어요.")};baseImage.src=baseData;
-}
-function cancelCrop(){cropRect=null;cropStart=null;renderCanvas()}
-function resetPhoto(){if(!originalImage)return;loadPhoto(originalImage,originalImage);toast("원본 사진으로 돌아갔어요.")}
-function applyPhoto(){
- selectedImage=canvas.toDataURL("image/jpeg",.78);
- let p=document.getElementById("preview");p.src=selectedImage;p.style.display="block";
- document.getElementById("editor").style.display="none";toast("사진 편집을 적용했어요.")
-}
-function removeImage(){selectedImage="";originalImage="";baseData="";strokes=[];redoStrokes=[];document.getElementById("gallery").value="";document.getElementById("camera").value="";document.getElementById("preview").src="";document.getElementById("preview").style.display="none";document.getElementById("editor").style.display="none";document.getElementById("removePhoto").style.display="none"}
-function chooseFile(file){if(!file)return;if(!file.type.startsWith("image/")){toast("이미지 파일을 선택해 주세요.");return}let reader=new FileReader();reader.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,1400/im.width,1400/im.height);c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);let data=c.toDataURL("image/jpeg",.82);loadPhoto(data,data)};im.src=reader.result};reader.readAsDataURL(file)}
-document.getElementById("gallery").onchange=e=>chooseFile(e.target.files[0]);
-document.getElementById("camera").onchange=e=>chooseFile(e.target.files[0]);
 
-/* 문제 관리 */
+ // 올가미 선은 편집 화면에만 표시
+ // 최종 사진을 만드는 함수에서는 이 선을 사용하지 않음
+ if(tool==="lasso"&&lassoPoints.length){
+  ctx.save();
+  ctx.filter="none";
+  ctx.strokeStyle="#8c9b83";
+  ctx.lineWidth=2;
+  ctx.setLineDash([6,4]);
+  ctx.beginPath();
+  ctx.moveTo(lassoPoints[0].x,lassoPoints[0].y);
+  lassoPoints.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  ctx.stroke();
+  ctx.restore();
+ }
+
+ if(tool==="crop"&&cropRect){
+  ctx.save();
+  ctx.fillStyle="rgba(0,0,0,.35)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.clearRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  ctx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+  ctx.strokeStyle="#8c9b83";
+  ctx.lineWidth=3;
+  ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  ctx.restore();
+ }
+}
+
+/* 화면 좌표 변환 */
+
+function coords(e){
+ let r=canvas.getBoundingClientRect();
+
+ return{
+  x:(e.clientX-r.left)*canvas.width/r.width,
+  y:(e.clientY-r.top)*canvas.height/r.height
+ };
+}
+
+/* 선택 도구 */
+
+function setTool(t){
+ tool=t;
+ lassoPoints=[];
+ cropRect=null;
+ cropStart=null;
+
+ document.querySelectorAll("[data-tool]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tool===t);
+ });
+
+ let help={
+  erase:"손가락으로 문지르면 해당 부분을 흰색으로 덮어요.",
+  blur:"손가락으로 문지르면 해당 부분이 흐려져요.",
+  lasso:"블러할 영역을 손가락으로 한 바퀴 둘러싸세요.",
+  crop:"사진에서 남길 영역을 드래그해 선택하세요."
+ };
+
+ document.getElementById("toolHelp").textContent=help[t];
+ renderCanvas();
+}
+
+/* 마우스 및 터치 입력 */
+
+canvas.addEventListener("pointerdown",e=>{
+ if(!baseData)return;
+
+ e.preventDefault();
+ canvas.setPointerCapture(e.pointerId);
+
+ let p=coords(e);
+
+ if(tool==="lasso"){
+  lassoPoints=[p];
+  renderCanvas();
+  return;
+ }
+
+ if(tool==="crop"){
+  cropStart=p;
+  cropRect={x:p.x,y:p.y,w:0,h:0};
+  renderCanvas();
+  return;
+ }
+
+ drawing=true;
+
+ currentStroke={
+  type:tool,
+  size:+document.getElementById("brushSize").value,
+  points:[p]
+ };
+
+ renderCanvas();
+});
+
+canvas.addEventListener("pointermove",e=>{
+ if(!drawing&&tool!=="lasso"&&tool!=="crop")return;
+
+ e.preventDefault();
+ let p=coords(e);
+
+ if(tool==="lasso"&&e.buttons){
+  lassoPoints.push(p);
+  renderCanvas();
+  return;
+ }
+
+ if(tool==="crop"&&cropStart&&e.buttons){
+  cropRect={
+   x:Math.min(p.x,cropStart.x),
+   y:Math.min(p.y,cropStart.y),
+   w:Math.abs(p.x-cropStart.x),
+   h:Math.abs(p.y-cropStart.y)
+  };
+
+  renderCanvas();
+  return;
+ }
+
+ if(drawing&&currentStroke){
+  currentStroke.points.push(p);
+  renderCanvas();
+ }
+});
+
+/* 올가미 및 브러시 종료 */
+
+function finishDraw(){
+ if(drawing&&currentStroke){
+  strokes.push(currentStroke);
+  redoStrokes=[];
+  currentStroke=null;
+  drawing=false;
+  renderCanvas();
+ }
+}
+
+canvas.addEventListener("pointerup",e=>{
+ if(tool==="lasso"){
+  if(lassoPoints.length>2){
+   applyLasso();
+  }else{
+   lassoPoints=[];
+   renderCanvas();
+  }
+  return;
+ }
+
+ if(tool==="crop")return;
+
+ finishDraw();
+});
+
+canvas.addEventListener("pointercancel",()=>{
+ if(tool==="lasso"){
+  lassoPoints=[];
+  renderCanvas();
+ }else{
+  finishDraw();
+ }
+});
+
+/* =========================
+   올가미 블러 핵심 수정 부분
+========================= */
+
+/*
+  화면에 보이는 선택선을 제외한
+  깨끗한 이미지 캔버스를 만든다.
+
+  최종 사진에는 올가미 선이 들어가지 않는다.
+*/
+
+function cleanCanvas(){
+ const clean=document.createElement("canvas");
+
+ clean.width=canvas.width;
+ clean.height=canvas.height;
+
+ const cleanCtx=clean.getContext("2d");
+
+ // 기존 이미지와 일반 편집 내용만 그린다.
+ // 올가미 선택선은 그리지 않는다.
+ if(baseImage.complete&&baseImage.naturalWidth){
+  cleanCtx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+ }
+
+ [...strokes,...(currentStroke?[currentStroke]:[])].forEach(s=>{
+  if(s.type==="lasso"||!s.points.length)return;
+
+  cleanCtx.save();
+  cleanCtx.lineCap="round";
+  cleanCtx.lineJoin="round";
+  cleanCtx.lineWidth=s.size;
+
+  if(s.type==="erase"){
+   cleanCtx.filter="none";
+   cleanCtx.strokeStyle="#fff";
+   cleanCtx.fillStyle="#fff";
+  }else{
+   cleanCtx.filter="blur("+Math.max(3,s.size*.22)+"px)";
+   cleanCtx.strokeStyle="#777";
+   cleanCtx.fillStyle="#777";
+  }
+
+  cleanCtx.beginPath();
+  cleanCtx.moveTo(s.points[0].x,s.points[0].y);
+
+  s.points.slice(1).forEach(p=>{
+   cleanCtx.lineTo(p.x,p.y);
+  });
+
+  if(s.points.length===1){
+   cleanCtx.arc(
+    s.points[0].x,
+    s.points[0].y,
+    s.size/2,
+    0,
+    Math.PI*2
+   );
+   cleanCtx.fill();
+  }else{
+   cleanCtx.stroke();
+  }
+
+  cleanCtx.restore();
+ });
+
+ return clean;
+}
+
+/* 실행 취소 기록 */
+
+let history=[];
+let future=[];
+
+function snapshot(){
+ const clean=cleanCanvas();
+
+ history.push(clean.toDataURL("image/png"));
+
+ if(history.length>12)history.shift();
+
+ future=[];
+}
+
+/* 올가미 내부에만 블러 적용 */
+
+function applyLasso(){
+ const points=lassoPoints.slice();
+
+ if(points.length<3){
+  lassoPoints=[];
+  renderCanvas();
+  return;
+ }
+
+ // 선택선이 없는 깨끗한 이미지
+ const clean=cleanCanvas();
+
+ // 실행 취소를 위한 원본 저장
+ history.push(clean.toDataURL("image/png"));
+
+ if(history.length>12)history.shift();
+
+ future=[];
+ redoStrokes=[];
+
+ // 블러 이미지 생성
+ const blurred=document.createElement("canvas");
+ blurred.width=clean.width;
+ blurred.height=clean.height;
+
+ const blurCtx=blurred.getContext("2d");
+
+ blurCtx.filter="blur(9px)";
+ blurCtx.drawImage(clean,0,0);
+ blurCtx.filter="none";
+
+ // 최종 결과용 캔버스
+ const output=document.createElement("canvas");
+ output.width=clean.width;
+ output.height=clean.height;
+
+ const outCtx=output.getContext("2d");
+
+ // 원본 이미지를 먼저 그림
+ outCtx.drawImage(clean,0,0);
+
+ // 올가미 영역 안쪽만 선택
+ outCtx.save();
+
+ outCtx.beginPath();
+ outCtx.moveTo(points[0].x,points[0].y);
+
+ for(let i=1;i<points.length;i++){
+  outCtx.lineTo(points[i].x,points[i].y);
+ }
+
+ outCtx.closePath();
+ outCtx.clip();
+
+ // 경계선을 그리지 않고 블러 이미지만 합성
+ outCtx.drawImage(blurred,0,0);
+
+ outCtx.restore();
+
+ // 선택선 없이 최종 이미지 저장
+ baseData=output.toDataURL("image/jpeg",.92);
+
+ // 선택 정보 완전히 초기화
+ lassoPoints=[];
+ strokes=[];
+ currentStroke=null;
+ drawing=false;
+ cropRect=null;
+ cropStart=null;
+
+ // 최종 이미지로 교체
+ baseImage=new Image();
+
+ baseImage.onload=()=>{
+  canvas.width=baseImage.width;
+  canvas.height=baseImage.height;
+
+  renderCanvas();
+
+  toast("선택한 영역에 블러를 적용했어요.");
+ };
+
+ baseImage.src=baseData;
+}
+
+/* 실행 취소 및 다시 실행 */
+
+function restoreShot(data){
+ let im=new Image();
+
+ im.onload=()=>{
+  canvas.width=im.width;
+  canvas.height=im.height;
+
+  baseImage=im;
+  baseData=data;
+  strokes=[];
+  redoStrokes=[];
+  currentStroke=null;
+  lassoPoints=[];
+  cropRect=null;
+
+  renderCanvas();
+ };
+
+ im.src=data;
+}
+
+function undo(){
+ if(drawing&&currentStroke){
+  currentStroke=null;
+  drawing=false;
+  renderCanvas();
+  return;
+ }
+
+ if(strokes.length){
+  redoStrokes.push(strokes.pop());
+  renderCanvas();
+  return;
+ }
+
+ if(!history.length){
+  toast("되돌릴 내용이 없어요.");
+  return;
+ }
+
+ future.push(cleanCanvas().toDataURL("image/png"));
+ restoreShot(history.pop());
+}
+
+function redo(){
+ if(redoStrokes.length){
+  strokes.push(redoStrokes.pop());
+  renderCanvas();
+  return;
+ }
+
+ if(future.length){
+  history.push(cleanCanvas().toDataURL("image/png"));
+  restoreShot(future.pop());
+  return;
+ }
+
+ toast("다시 실행할 내용이 없어요.");
+}
+
+/* 사진 자르기 */
+
+function applyCrop(){
+ if(!cropRect||cropRect.w<10||cropRect.h<10){
+  toast("자를 영역을 먼저 선택해 주세요.");
+  return;
+ }
+
+ snapshot();
+
+ let clean=cleanCanvas();
+ let r=cropRect;
+
+ let temp=document.createElement("canvas");
+ temp.width=Math.round(r.w);
+ temp.height=Math.round(r.h);
+
+ temp.getContext("2d").drawImage(
+  clean,
+  r.x,r.y,r.w,r.h,
+  0,0,temp.width,temp.height
+ );
+
+ baseData=temp.toDataURL("image/jpeg",.9);
+
+ baseImage=new Image();
+
+ baseImage.onload=()=>{
+  canvas.width=baseImage.width;
+  canvas.height=baseImage.height;
+
+  strokes=[];
+  redoStrokes=[];
+  cropRect=null;
+  cropStart=null;
+
+  renderCanvas();
+  toast("사진을 잘랐어요.");
+ };
+
+ baseImage.src=baseData;
+}
+
+function cancelCrop(){
+ cropRect=null;
+ cropStart=null;
+ renderCanvas();
+}
+
+/* 원본으로 돌아가기 */
+
+function resetPhoto(){
+ if(!originalImage)return;
+
+ loadPhoto(originalImage,originalImage);
+ toast("원본 사진으로 돌아갔어요.");
+}
+
+/* 편집 내용 적용 */
+
+function applyPhoto(){
+ // 선택선과 편집용 표시가 포함되지 않은 이미지 사용
+ const clean=cleanCanvas();
+
+ selectedImage=clean.toDataURL("image/jpeg",.82);
+
+ let p=document.getElementById("preview");
+
+ p.src=selectedImage;
+ p.style.display="block";
+
+ document.getElementById("editor").style.display="none";
+
+ lassoPoints=[];
+ cropRect=null;
+ cropStart=null;
+
+ toast("사진 편집을 적용했어요.");
+}
+
+/* 사진 삭제 */
+
+function removeImage(){
+ selectedImage="";
+ originalImage="";
+ baseData="";
+ strokes=[];
+ redoStrokes=[];
+ history=[];
+ future=[];
+ lassoPoints=[];
+ cropRect=null;
+ cropStart=null;
+ drawing=false;
+ currentStroke=null;
+
+ document.getElementById("gallery").value="";
+ document.getElementById("camera").value="";
+
+ document.getElementById("preview").src="";
+ document.getElementById("preview").style.display="none";
+
+ document.getElementById("editor").style.display="none";
+ document.getElementById("removePhoto").style.display="none";
+}
+
+/* 갤러리 및 카메라 */
+
+function chooseFile(file){
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  toast("이미지 파일을 선택해 주세요.");
+  return;
+ }
+
+ let reader=new FileReader();
+
+ reader.onload=()=>{
+  let im=new Image();
+
+  im.onload=()=>{
+   let c=document.createElement("canvas");
+   let s=Math.min(1,1400/im.width,1400/im.height);
+
+   c.width=Math.round(im.width*s);
+   c.height=Math.round(im.height*s);
+
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+
+   let data=c.toDataURL("image/jpeg",.82);
+
+   loadPhoto(data,data);
+  };
+
+  im.src=reader.result;
+ };
+
+ reader.readAsDataURL(file);
+}
+
+document.getElementById("gallery").onchange=e=>{
+ chooseFile(e.target.files[0]);
+};
+
+document.getElementById("camera").onchange=e=>{
+ chooseFile(e.target.files[0]);
+};
+
+/* =========================
+   문제 관리 기능
+========================= */
+
 document.getElementById("form").onsubmit=e=>{
  e.preventDefault();
+
  let question=document.getElementById("question").value.trim();
- if(!question&&!selectedImage){toast("문제 내용이나 사진을 추가해 주세요.");return}
- let q={subject:subject.value,unit:unit.value.trim(),source:source.value.trim(),question,reason:reason.value.trim(),answer:answer.value.trim(),solution:solution.value.trim(),image:selectedImage,originalImage,status:"복습 전",createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
- if(editingId){let i=questions.findIndex(x=>x.id===editingId);if(i<0)return;let old=questions[i];q={...old,...q};questions[i]=q;if(!save())return;currentId=editingId;editingId=null;toast("수정했어요.");detail(currentId)}
- else{q.id=Date.now().toString(36)+Math.random().toString(36).slice(2);questions.unshift(q);if(!save()){questions.shift();return}toast("문제를 저장했어요.");resetForm();screen("home")}
+
+ if(!question&&!selectedImage){
+  toast("문제 내용이나 사진을 추가해 주세요.");
+  return;
+ }
+
+ let q={
+  subject:subject.value,
+  unit:unit.value.trim(),
+  source:source.value.trim(),
+  question,
+  reason:reason.value.trim(),
+  answer:answer.value.trim(),
+  solution:solution.value.trim(),
+  image:selectedImage,
+  originalImage,
+  status:"복습 전",
+  createdAt:new Date().toISOString(),
+  updatedAt:new Date().toISOString()
+ };
+
+ if(editingId){
+  let i=questions.findIndex(x=>x.id===editingId);
+  if(i<0)return;
+
+  let old=questions[i];
+  q={...old,...q};
+
+  questions[i]=q;
+
+  if(!save())return;
+
+  currentId=editingId;
+  editingId=null;
+
+  toast("수정했어요.");
+  detail(currentId);
+ }else{
+  q.id=Date.now().toString(36)+Math.random().toString(36).slice(2);
+
+  questions.unshift(q);
+
+  if(!save()){
+   questions.shift();
+   return;
+  }
+
+  toast("문제를 저장했어요.");
+
+  resetForm();
+  screen("home");
+ }
 };
-function card(q){return `<div class="card"><span class="tag">${esc(q.subject)}</span><span class="status">${esc(q.status)}</span><div class="card-title">${esc(q.question||"사진으로 저장한 문제")}</div><small>${esc(q.unit||"단원 미입력")} ${q.source?"· "+esc(q.source):""}</small><button onclick="detail('${q.id}')">문제 풀기 →</button><div style="clear:both"></div></div>`}
-function home(){let n=questions.length,d=questions.filter(q=>q.status==="이해 완료").length;total.textContent=n;before.textContent=questions.filter(q=>q.status==="복습 전").length;done.textContent=d;let r=n?Math.round(d/n*100):0;rate.textContent=r+"%";bar.style.width=r+"%";recent.innerHTML=questions.length?questions.slice(0,3).map(card).join(""):'<div class="empty">아직 저장한 문제가 없어요.</div>';homeReview.innerHTML=questions.filter(q=>q.status!=="이해 완료").slice(0,3).map(card).join("")||'<div class="empty">복습할 문제가 없어요!</div>'}
-function renderList(){let k=document.getElementById("search").value.toLowerCase();let a=questions.filter(q=>(subjectFilter==="전체"||q.subject===subjectFilter)&&(statusFilter==="전체"||q.status===statusFilter)&&[q.question,q.unit,q.source,q.subject].join(" ").toLowerCase().includes(k));listItems.innerHTML=a.map(card).join("")||'<div class="empty">해당하는 문제가 없어요.</div>'}
-function renderReview(){reviewItems.innerHTML=questions.filter(q=>q.status!=="이해 완료").map(card).join("")||'<div class="empty">복습할 문제가 없어요.</div>'}
-function filterSubject(v,b){subjectFilter=v;document.querySelectorAll("#subjects button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderList()}
-function filterStatus(v,b){statusFilter=v;document.querySelectorAll("#statuses button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderList()}
+
+function card(q){
+ return `
+ <div class="card">
+ <span class="tag">${esc(q.subject)}</span>
+ <span class="status">${esc(q.status)}</span>
+ <div class="card-title">${esc(q.question||"사진으로 저장한 문제")}</div>
+ <small>${esc(q.unit||"단원 미입력")} ${q.source?"· "+esc(q.source):""}</small>
+ <button onclick="detail('${q.id}')">문제 풀기 →</button>
+ <div style="clear:both"></div>
+ </div>`;
+}
+
+function home(){
+ let n=questions.length;
+ let d=questions.filter(q=>q.status==="이해 완료").length;
+
+ total.textContent=n;
+ before.textContent=questions.filter(q=>q.status==="복습 전").length;
+ done.textContent=d;
+
+ let r=n?Math.round(d/n*100):0;
+
+ rate.textContent=r+"%";
+ bar.style.width=r+"%";
+
+ recent.innerHTML=questions.length
+  ?questions.slice(0,3).map(card).join("")
+  :'<div class="empty">아직 저장한 문제가 없어요.</div>';
+
+ homeReview.innerHTML=questions.filter(q=>q.status!=="이해 완료").slice(0,3).map(card).join("")
+  ||'<div class="empty">복습할 문제가 없어요!</div>';
+}
+
+function renderList(){
+ let k=document.getElementById("search").value.toLowerCase();
+
+ let a=questions.filter(q=>
+  (subjectFilter==="전체"||q.subject===subjectFilter)&&
+  (statusFilter==="전체"||q.status===statusFilter)&&
+  [q.question,q.unit,q.source,q.subject].join(" ").toLowerCase().includes(k)
+ );
+
+ listItems.innerHTML=a.map(card).join("")
+  ||'<div class="empty">해당하는 문제가 없어요.</div>';
+}
+
+function renderReview(){
+ reviewItems.innerHTML=questions.filter(q=>q.status!=="이해 완료").map(card).join("")
+  ||'<div class="empty">복습할 문제가 없어요.</div>';
+}
+
+function filterSubject(v,b){
+ subjectFilter=v;
+ document.querySelectorAll("#subjects button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ renderList();
+}
+
+function filterStatus(v,b){
+ statusFilter=v;
+ document.querySelectorAll("#statuses button").forEach(x=>x.classList.remove("active"));
+ b.classList.add("active");
+ renderList();
+}
+
 document.getElementById("search").oninput=renderList;
-function detail(id){let q=questions.find(x=>x.id===id);if(!q)return;currentId=id;meta.textContent=q.subject+" · "+(q.unit||"단원 미입력")+" · "+date(q.createdAt);detailQuestion.textContent=q.question||"문제 내용 없음";detailImage.style.display=q.image?"block":"none";detailImage.src=q.image||"";detailSource.style.display=q.source?"block":"none";detailSource.textContent="문제 출처: "+(q.source||"");let items=[["💡 모르는 이유",q.reason],["✏️ 정답 확인하기",q.answer],["📖 풀이 및 해설",q.solution]];reveals.innerHTML=items.map((x,i)=>`<div class="reveal"><button onclick="this.parentElement.classList.toggle('open')">${x[0]}　⌄</button><div>${esc(x[1]||"아직 기록하지 않았어요.")}</div></div>`).join("");screen("detailScreen")}
-function changeStatus(s){let q=questions.find(x=>x.id===currentId);if(!q)return;q.status=s;save();toast("복습 상태를 변경했어요.");detail(currentId)}
-function editQuestion(){let q=questions.find(x=>x.id===currentId);if(!q)return;editingId=q.id;subject.value=q.subject;unit.value=q.unit||"";source.value=q.source||"";question.value=q.question||"";reason.value=q.reason||"";answer.value=q.answer||"";solution.value=q.solution||"";selectedImage=q.image||"";originalImage=q.originalImage||q.image||"";if(q.image){document.getElementById("preview").src=q.image;document.getElementById("preview").style.display="block";document.getElementById("removePhoto").style.display="block";loadPhoto(q.image,originalImage)}formTitle.textContent="문제 수정하기";screen("add")}
-function deleteQuestion(){if(!confirm("이 문제를 삭제할까요?"))return;questions=questions.filter(q=>q.id!==currentId);save();toast("삭제했어요.");screen("list")}
-function backup(){let blob=new Blob([JSON.stringify({questions},null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="오답노트_백업.json";a.click();URL.revokeObjectURL(a.href)}
-document.getElementById("restore").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.questions))throw 0;if(!confirm("현재 문제가 백업 파일로 교체됩니다. 계속할까요?"))return;questions=d.questions.map(q=>({source:"",unit:"",reason:"",answer:"",solution:"",originalImage:q.image||"",...q}));save();screen("home");toast("복원했어요.")}catch(e){toast("백업 파일을 확인해 주세요.")}e.target.value=""};r.readAsText(f)}
+
+function detail(id){
+ let q=questions.find(x=>x.id===id);
+ if(!q)return;
+
+ currentId=id;
+
+ meta.textContent=q.subject+" · "+(q.unit||"단원 미입력")+" · "+date(q.createdAt);
+ detailQuestion.textContent=q.question||"문제 내용 없음";
+
+ detailImage.style.display=q.image?"block":"none";
+ detailImage.src=q.image||"";
+
+ detailSource.style.display=q.source?"block":"none";
+ detailSource.textContent="문제 출처: "+(q.source||"");
+
+ let items=[
+  ["💡 모르는 이유",q.reason],
+  ["✏️ 정답 확인하기",q.answer],
+  ["📖 풀이 및 해설",q.solution]
+ ];
+
+ reveals.innerHTML=items.map((x,i)=>`
+ <div class="reveal">
+ <button onclick="this.parentElement.classList.toggle('open')">${x[0]}　⌄</button>
+ <div>${esc(x[1]||"아직 기록하지 않았어요.")}</div>
+ </div>
+ `).join("");
+
+ screen("detailScreen");
+}
+
+function changeStatus(s){
+ let q=questions.find(x=>x.id===currentId);
+ if(!q)return;
+
+ q.status=s;
+ save();
+
+ toast("복습 상태를 변경했어요.");
+ detail(currentId);
+}
+
+function editQuestion(){
+ let q=questions.find(x=>x.id===currentId);
+ if(!q)return;
+
+ editingId=q.id;
+
+ subject.value=q.subject;
+ unit.value=q.unit||"";
+ source.value=q.source||"";
+ question.value=q.question||"";
+ reason.value=q.reason||"";
+ answer.value=q.answer||"";
+ solution.value=q.solution||"";
+
+ selectedImage=q.image||"";
+ originalImage=q.originalImage||q.image||"";
+
+ if(q.image){
+  document.getElementById("preview").src=q.image;
+  document.getElementById("preview").style.display="block";
+  document.getElementById("removePhoto").style.display="block";
+
+  loadPhoto(q.image,originalImage);
+ }
+
+ formTitle.textContent="문제 수정하기";
+ screen("add");
+}
+
+function deleteQuestion(){
+ if(!confirm("이 문제를 삭제할까요?"))return;
+
+ questions=questions.filter(x=>x.id!==currentId);
+ save();
+
+ toast("삭제했어요.");
+ screen("list");
+}
+
+/* 백업 */
+
+function backup(){
+ let blob=new Blob(
+  [JSON.stringify({questions},null,2)],
+  {type:"application/json"}
+ );
+
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="오답노트_백업.json";
+ a.click();
+
+ URL.revokeObjectURL(a.href);
+}
+
+/* 복원 */
+
+document.getElementById("restore").onchange=e=>{
+ let f=e.target.files[0];
+ if(!f)return;
+
+ let r=new FileReader();
+
+ r.onload=()=>{
+  try{
+   let d=JSON.parse(r.result);
+
+   if(!Array.isArray(d.questions))throw 0;
+
+   if(!confirm("현재 문제가 백업 파일로 교체됩니다. 계속할까요?"))return;
+
+   questions=d.questions.map(q=>({
+    source:"",
+    unit:"",
+    reason:"",
+    answer:"",
+    solution:"",
+    originalImage:q.image||"",
+    ...q
+   }));
+
+   save();
+   screen("home");
+   toast("복원했어요.");
+  }catch(e){
+   toast("백업 파일을 확인해 주세요.");
+  }
+
+  e.target.value="";
+ };
+
+ r.readAsText(f);
+};
+
+/* 시작 */
+
 home();
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+
+if("serviceWorker"in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+ });
+}
 </script>
 </body>
 </html>
