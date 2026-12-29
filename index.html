@@ -1290,6 +1290,105 @@ function applyLasso(){
   canvas.width=w;
   canvas.height=h;
 
+function applyLasso(){
+ const points=lassoPoints.slice();
+
+ if(points.length<3){
+  lassoPoints=[];
+  renderCanvas();
+  return;
+ }
+
+ // 올가미 선이 포함되지 않은 깨끗한 이미지
+ const clean=cleanCanvas();
+
+ // 실행 취소 기록
+ history.push(clean.toDataURL("image/png"));
+
+ if(history.length>12){
+  history.shift();
+ }
+
+ future=[];
+ redoStrokes=[];
+
+ const w=clean.width;
+ const h=clean.height;
+
+ // 블러 경계가 잘리지 않도록 여유 공간 확보
+ const padding=40;
+
+ // 블러 이미지 생성
+ const blurred=document.createElement("canvas");
+ blurred.width=w+padding*2;
+ blurred.height=h+padding*2;
+
+ const blurCtx=blurred.getContext("2d");
+
+ blurCtx.filter="blur(12px)";
+ blurCtx.drawImage(clean,padding,padding,w,h);
+ blurCtx.filter="none";
+
+ // 최종 결과 이미지
+ const output=document.createElement("canvas");
+ output.width=w;
+ output.height=h;
+
+ const outCtx=output.getContext("2d");
+
+ // 원본 사진을 먼저 그림
+ outCtx.drawImage(clean,0,0);
+
+ // 올가미 영역 내부만 블러 이미지로 교체
+ outCtx.save();
+
+ outCtx.beginPath();
+ outCtx.moveTo(points[0].x,points[0].y);
+
+ for(let i=1;i<points.length;i++){
+  outCtx.lineTo(points[i].x,points[i].y);
+ }
+
+ outCtx.closePath();
+
+ // 선택 영역 내부에만 그리도록 제한
+ outCtx.clip();
+
+ // 테두리를 그리는 stroke 코드는 사용하지 않음
+ outCtx.drawImage(
+  blurred,
+  padding,
+  padding,
+  w,
+  h,
+  0,
+  0,
+  w,
+  h
+ );
+
+ outCtx.restore();
+
+ // 선택선 없이 결과 저장
+ baseData=output.toDataURL("image/png");
+
+ // 편집 상태 초기화
+ lassoPoints=[];
+ lassoDrawing=false;
+ strokes=[];
+ redoStrokes=[];
+ currentStroke=null;
+ drawing=false;
+
+ cropRect=null;
+ cropStart=null;
+ cropDrawing=false;
+
+ baseImage=new Image();
+
+ baseImage.onload=()=>{
+  canvas.width=w;
+  canvas.height=h;
   renderCanvas();
 
   toast("선택한 영역에 블러를 적용했어요.");
@@ -1301,6 +1400,7 @@ function applyLasso(){
 
  baseImage.src=baseData;
 }
+
 
 /* =========================
    실행 취소 및 다시 실행
