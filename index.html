@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -345,7 +346,6 @@ nav .add{
 
 <main>
 
-<!-- 홈 -->
 <section id="home" class="screen active">
  <h2>오늘도 차근차근 📖</h2>
  <p>모르는 문제를 하나씩 이해해 봐요.</p>
@@ -371,7 +371,6 @@ nav .add{
  <div id="homeReview"></div>
 </section>
 
-<!-- 문제 추가 -->
 <section id="add" class="screen">
  <div class="heading">
   <h2 id="formTitle">문제 저장하기</h2>
@@ -485,7 +484,6 @@ nav .add{
  </form>
 </section>
 
-<!-- 문제 모음 -->
 <section id="list" class="screen">
  <h2>나의 문제 모음</h2>
  <p>저장한 문제를 과목과 단원별로 확인해요.</p>
@@ -513,14 +511,12 @@ nav .add{
  <div id="listItems"></div>
 </section>
 
-<!-- 복습 -->
 <section id="review" class="screen">
  <h2>다시 풀어보기</h2>
  <p>아직 이해하지 못한 문제를 다시 확인해요.</p>
  <div id="reviewItems"></div>
 </section>
 
-<!-- 상세 -->
 <section id="detailScreen" class="screen">
  <h2>문제 풀어보기</h2>
  <p id="meta"></p>
@@ -548,7 +544,6 @@ nav .add{
  <button class="primary full" onclick="screen('list')">목록으로 돌아가기</button>
 </section>
 
-<!-- 설정 -->
 <section id="settings" class="screen">
  <h2>설정</h2>
 
@@ -723,7 +718,6 @@ function loadPhoto(data,original){
   canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
   canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
 
-  // 중요: 이미지 크기를 조정한 뒤 실제로 캔버스에 먼저 그린다.
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(sourceImage,0,0,canvas.width,canvas.height);
 
@@ -802,13 +796,7 @@ function renderCanvas(){
   });
 
   if(s.points.length===1){
-   ctx.arc(
-    s.points[0].x,
-    s.points[0].y,
-    s.size/2,
-    0,
-    Math.PI*2
-   );
+   ctx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);
    ctx.fill();
   }else{
    ctx.stroke();
@@ -817,7 +805,7 @@ function renderCanvas(){
   ctx.restore();
  });
 
- // 올가미 선택선: 편집 화면에서만 표시
+ // 올가미 선택선은 편집 화면에서만 표시
  if(tool==="lasso"&&lassoPoints.length){
   ctx.save();
 
@@ -849,27 +837,19 @@ function renderCanvas(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(clean,0,0);
 
-  // 전체를 어둡게 표시
   ctx.fillStyle="rgba(0,0,0,.38)";
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
-  // 선택 영역은 원래 사진으로 다시 표시
   ctx.drawImage(
    clean,
    cropRect.x,cropRect.y,cropRect.w,cropRect.h,
    cropRect.x,cropRect.y,cropRect.w,cropRect.h
   );
 
-  // 선택 영역 테두리
   ctx.strokeStyle="#8c9b83";
   ctx.lineWidth=3;
   ctx.setLineDash([]);
-  ctx.strokeRect(
-   cropRect.x,
-   cropRect.y,
-   cropRect.w,
-   cropRect.h
-  );
+  ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
 
   ctx.restore();
  }
@@ -1082,13 +1062,7 @@ function cleanCanvas(){
   });
 
   if(s.points.length===1){
-   cleanCtx.arc(
-    s.points[0].x,
-    s.points[0].y,
-    s.size/2,
-    0,
-    Math.PI*2
-   );
+   cleanCtx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);
    cleanCtx.fill();
   }else{
    cleanCtx.stroke();
@@ -1117,7 +1091,7 @@ function snapshot(){
 }
 
 /* =========================
-   올가미 블러
+   올가미 블러 - 수정된 부분
 ========================= */
 
 function applyLasso(){
@@ -1129,10 +1103,9 @@ function applyLasso(){
   return;
  }
 
- // 올가미 선택선이 없는 원본 편집 이미지
+ // 선택선이 포함되지 않은 깨끗한 이미지
  const clean=cleanCanvas();
 
- // 실행 취소용 기록
  history.push(clean.toDataURL("image/png"));
 
  if(history.length>12){
@@ -1145,201 +1118,34 @@ function applyLasso(){
  const w=clean.width;
  const h=clean.height;
 
- // 블러 경계가 사진 가장자리에서 잘리지 않도록 여유 공간 추가
- const padding=35;
-
- const paddedWidth=w+padding*2;
- const paddedHeight=h+padding*2;
-
- /*
-  * 1. 원본 사진을 여유 공간이 있는 캔버스에 그림
-  * 2. 블러를 적용
-  * 여유 공간 덕분에 이미지 바깥쪽의 투명 영역이
-  * 선택 경계에 검은색으로 비치는 현상을 줄임
-  */
-
- const blurred=document.createElement("canvas");
- blurred.width=paddedWidth;
- blurred.height=paddedHeight;
-
- const blurCtx=blurred.getContext("2d");
-
- blurCtx.imageSmoothingEnabled=true;
- blurCtx.imageSmoothingQuality="high";
- blurCtx.filter="blur(11px)";
-
- blurCtx.drawImage(
-  clean,
-  padding,
-  padding,
-  w,
-  h
- );
-
- blurCtx.filter="none";
-
- /*
-  * 마스크 캔버스
-  *
-  * 중요:
-  * 검은색 배경을 채우지 않음.
-  * 투명한 배경 위에 선택 영역만 흰색으로 그림.
-  *
-  * destination-in은 색상이 아니라 알파값을 기준으로
-  * 합성하기 때문에 바깥쪽은 반드시 투명해야 함.
-  */
-
- const mask=document.createElement("canvas");
- mask.width=paddedWidth;
- mask.height=paddedHeight;
-
- const maskCtx=mask.getContext("2d");
-
- maskCtx.clearRect(0,0,paddedWidth,paddedHeight);
-
- maskCtx.fillStyle="rgba(255,255,255,1)";
- maskCtx.beginPath();
-
- maskCtx.moveTo(
-  points[0].x+padding,
-  points[0].y+padding
- );
-
- for(let i=1;i<points.length;i++){
-  maskCtx.lineTo(
-   points[i].x+padding,
-   points[i].y+padding
-  );
- }
-
- maskCtx.closePath();
- maskCtx.fill();
-
- /*
-  * 경계선을 부드럽게 처리하기 위한 마스크
-  * 선택선 자체를 그리는 것이 아니므로
-  * 결과 이미지에 테두리가 생기지 않음.
-  */
-
- const softMask=document.createElement("canvas");
- softMask.width=paddedWidth;
- softMask.height=paddedHeight;
-
- const softCtx=softMask.getContext("2d");
-
- softCtx.clearRect(0,0,paddedWidth,paddedHeight);
- softCtx.filter="blur(2px)";
- softCtx.drawImage(mask,0,0);
- softCtx.filter="none";
-
- /*
-  * 블러 이미지에 마스크 적용
-  * 마스크 바깥은 투명해짐.
-  */
-
- blurCtx.globalCompositeOperation="destination-in";
- blurCtx.drawImage(softMask,0,0);
- blurCtx.globalCompositeOperation="source-over";
-
- /*
-  * 최종 이미지
-  * 원본을 먼저 그리고 선택된 블러 영역만 위에 합성.
-  */
-
- const output=document.createElement("canvas");
- output.width=w;
- output.height=h;
-
- const outCtx=output.getContext("2d");
-
- outCtx.drawImage(clean,0,0);
-
- outCtx.drawImage(
-  blurred,
-  padding,
-  padding,
-  w,
-  h,
-  0,
-  0,
-  w,
-  h
- );
-
- /*
-  * 결과 이미지에는 올가미 선을 그리는 코드가 없음.
-  * 따라서 선택 경계선은 최종 사진에 저장되지 않음.
-  */
-
- baseData=output.toDataURL("image/png");
-
- lassoPoints=[];
- lassoDrawing=false;
-
- strokes=[];
- currentStroke=null;
- drawing=false;
-
- cropRect=null;
- cropStart=null;
- cropDrawing=false;
-
- baseImage=new Image();
-
- baseImage.onload=()=>{
-  canvas.width=w;
-  canvas.height=h;
-
-function applyLasso(){
- const points=lassoPoints.slice();
-
- if(points.length<3){
-  lassoPoints=[];
-  renderCanvas();
-  return;
- }
-
- // 올가미 선이 포함되지 않은 깨끗한 이미지
- const clean=cleanCanvas();
-
- // 실행 취소 기록
- history.push(clean.toDataURL("image/png"));
-
- if(history.length>12){
-  history.shift();
- }
-
- future=[];
- redoStrokes=[];
-
- const w=clean.width;
- const h=clean.height;
-
- // 블러 경계가 잘리지 않도록 여유 공간 확보
+ // 블러 이미지의 가장자리가 잘리지 않도록 여유 공간 추가
  const padding=40;
 
- // 블러 이미지 생성
  const blurred=document.createElement("canvas");
  blurred.width=w+padding*2;
  blurred.height=h+padding*2;
 
  const blurCtx=blurred.getContext("2d");
 
+ blurCtx.imageSmoothingEnabled=true;
+ blurCtx.imageSmoothingQuality="high";
+
+ // 여유 공간이 있는 캔버스에 원본을 그린 후 블러 적용
  blurCtx.filter="blur(12px)";
  blurCtx.drawImage(clean,padding,padding,w,h);
  blurCtx.filter="none";
 
- // 최종 결과 이미지
+ // 최종 결과 캔버스
  const output=document.createElement("canvas");
  output.width=w;
  output.height=h;
 
  const outCtx=output.getContext("2d");
 
- // 원본 사진을 먼저 그림
+ // 원본을 먼저 그린다
  outCtx.drawImage(clean,0,0);
 
- // 올가미 영역 내부만 블러 이미지로 교체
+ // 선택 영역 내부에만 블러 이미지가 그려지도록 제한
  outCtx.save();
 
  outCtx.beginPath();
@@ -1351,10 +1157,11 @@ function applyLasso(){
 
  outCtx.closePath();
 
- // 선택 영역 내부에만 그리도록 제한
+ // 올가미 안쪽만 표시
  outCtx.clip();
 
- // 테두리를 그리는 stroke 코드는 사용하지 않음
+ // 블러 이미지를 올가미 영역 안에만 그린다
+ // 테두리를 그리는 stroke 코드는 사용하지 않는다
  outCtx.drawImage(
   blurred,
   padding,
@@ -1369,14 +1176,14 @@ function applyLasso(){
 
  outCtx.restore();
 
- // 선택선 없이 결과 저장
+ // 선택선 없이 최종 이미지 저장
  baseData=output.toDataURL("image/png");
 
  // 편집 상태 초기화
  lassoPoints=[];
  lassoDrawing=false;
+
  strokes=[];
- redoStrokes=[];
  currentStroke=null;
  drawing=false;
 
@@ -1389,6 +1196,7 @@ function applyLasso(){
  baseImage.onload=()=>{
   canvas.width=w;
   canvas.height=h;
+
   renderCanvas();
 
   toast("선택한 영역에 블러를 적용했어요.");
@@ -1400,7 +1208,6 @@ function applyLasso(){
 
  baseImage.src=baseData;
 }
-
 
 /* =========================
    실행 취소 및 다시 실행
@@ -1640,13 +1447,7 @@ function chooseFile(file){
    c.width=Math.max(1,Math.round(im.width*scale));
    c.height=Math.max(1,Math.round(im.height*scale));
 
-   c.getContext("2d").drawImage(
-    im,
-    0,
-    0,
-    c.width,
-    c.height
-   );
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
 
    const data=c.toDataURL("image/jpeg",.85);
 
