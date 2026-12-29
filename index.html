@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,291 +10,573 @@
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
-:root{--bg:#f7f4ef;--green:#8c9b83;--dark:#66795e;--light:#edf1e9;--text:#343b32;--sub:#92968e;--line:#ecebe5}
+
+:root{
+ --bg:#f7f4ef;
+ --green:#8c9b83;
+ --dark:#66795e;
+ --light:#edf1e9;
+ --text:#343b32;
+ --sub:#92968e;
+ --line:#ecebe5;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;padding-bottom:85px}
+
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:'Noto Sans KR',sans-serif;
+ padding-bottom:85px;
+}
+
 button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{padding:22px;display:flex;justify-content:space-between;align-items:center}
+button{cursor:pointer;border:0}
+
+header{
+ padding:22px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
 .logo{font-size:23px;font-weight:800}
 .logo span{color:var(--dark)}
 header small{display:block;color:var(--sub);font-size:11px}
+
 main{max-width:650px;margin:auto;padding:10px 18px 25px}
+
 .screen{display:none}
 .screen.active{display:block}
+
 h2{font-size:21px;margin:12px 0 6px}
 h3{font-size:15px}
 p,.muted{font-size:12px;color:var(--sub);line-height:1.7}
-button{border:0}
-.primary{background:var(--green);color:white;border-radius:12px;padding:13px;font-weight:700}
-.outline{background:white;border:1px solid var(--line);border-radius:12px;padding:11px}
+
+.primary{
+ background:var(--green);
+ color:white;
+ border-radius:12px;
+ padding:13px;
+ font-weight:700;
+}
+
+.outline{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:11px;
+}
+
 .full{width:100%;margin-top:9px}
-input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;color:var(--text);font-size:13px;margin-top:7px}
+
+input,textarea,select{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:white;
+ color:var(--text);
+ font-size:13px;
+ margin-top:7px;
+}
+
 textarea{min-height:90px;resize:vertical;line-height:1.7}
 .field{margin:16px 0}
 .field label{font-size:12px;font-weight:700}
 .heading{margin:12px 0 20px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}
-.stat,.card,.detail,.settings{background:white;border-radius:16px;padding:15px;margin-bottom:10px}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin:20px 0;
+}
+
+.stat,.card,.detail,.settings{
+ background:white;
+ border-radius:16px;
+ padding:15px;
+ margin-bottom:10px;
+}
+
 .stat small{font-size:11px;color:var(--sub)}
 .stat b{display:block;font-size:23px;margin-top:5px}
-.progress{height:8px;background:var(--light);border-radius:20px;overflow:hidden;margin:12px 0}
+
+.progress{
+ height:8px;
+ background:var(--light);
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+
 .progress div{height:100%;background:var(--green)}
+
 .card{border:1px solid var(--line)}
-.tag{font-size:10px;background:var(--light);color:var(--dark);padding:5px 9px;border-radius:20px}
+.tag{
+ font-size:10px;
+ background:var(--light);
+ color:var(--dark);
+ padding:5px 9px;
+ border-radius:20px;
+}
+
 .status{font-size:10px;color:#a77b48;margin-left:7px}
-.card-title{font-size:14px;font-weight:600;margin:12px 0;white-space:pre-wrap;word-break:break-word}
+
+.card-title{
+ font-size:14px;
+ font-weight:600;
+ margin:12px 0;
+ white-space:pre-wrap;
+ word-break:break-word;
+}
+
 .card small{color:var(--sub);font-size:11px}
-.card button{float:right;background:var(--bg);padding:7px 10px;border-radius:9px;font-size:11px}
-.empty{padding:35px;text-align:center;background:white;border-radius:15px;color:var(--sub);font-size:12px}
-.photo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.photo-actions button{padding:13px;background:white;border:1px solid var(--line);border-radius:12px;font-size:12px}
-#preview{max-width:100%;max-height:300px;object-fit:contain;display:none;margin:12px auto;border-radius:10px}
-#editor{display:none;background:white;padding:12px;border-radius:16px;margin-top:12px}
-#editCanvas{width:100%;height:auto;display:block;border-radius:8px;touch-action:none;background:#eee}
-.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:10px 0}
-.tools button{padding:11px 4px;border-radius:10px;background:var(--bg);font-size:11px}
-.tools button.active{background:var(--green);color:white}
-.tool-row{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.card button{
+ float:right;
+ background:var(--bg);
+ padding:7px 10px;
+ border-radius:9px;
+ font-size:11px;
+}
+
+.empty{
+ padding:35px;
+ text-align:center;
+ background:white;
+ border-radius:15px;
+ color:var(--sub);
+ font-size:12px;
+}
+
+.photo-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:8px;
+}
+
+.photo-actions button{
+ padding:13px;
+ background:white;
+ border:1px solid var(--line);
+ border-radius:12px;
+ font-size:12px;
+}
+
+#preview{
+ max-width:100%;
+ max-height:300px;
+ object-fit:contain;
+ display:none;
+ margin:12px auto;
+ border-radius:10px;
+}
+
+#editor{
+ display:none;
+ background:white;
+ padding:12px;
+ border-radius:16px;
+ margin-top:12px;
+}
+
+#editCanvas{
+ width:100%;
+ height:auto;
+ display:block;
+ border-radius:8px;
+ touch-action:none;
+ background:#eee;
+}
+
+.tools{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:7px;
+ margin:10px 0;
+}
+
+.tools button{
+ padding:11px 4px;
+ border-radius:10px;
+ background:var(--bg);
+ font-size:11px;
+}
+
+.tools button.active{
+ background:var(--green);
+ color:white;
+}
+
+.tool-row{
+ display:flex;
+ gap:7px;
+ flex-wrap:wrap;
+ margin:9px 0;
+}
+
 .tool-row button{flex:1;min-width:65px}
+
 #brushSize{width:100%;margin:5px 0}
-.editor-help{font-size:11px;color:var(--sub);line-height:1.6}
-.detail{line-height:1.8;font-size:13px;white-space:pre-wrap;word-break:break-word}
-.detail img{width:100%;max-height:450px;object-fit:contain;margin-top:10px}
-.reveal{background:white;border-radius:13px;margin:9px 0;overflow:hidden}
-.reveal button{width:100%;padding:16px;text-align:left;background:white;font-weight:700}
-.reveal div{display:none;padding:0 16px 16px;font-size:13px;white-space:pre-wrap;line-height:1.8}
+
+.editor-help{
+ font-size:11px;
+ color:var(--sub);
+ line-height:1.6;
+}
+
+.detail{
+ line-height:1.8;
+ font-size:13px;
+ white-space:pre-wrap;
+ word-break:break-word;
+}
+
+.detail img{
+ width:100%;
+ max-height:450px;
+ object-fit:contain;
+ margin-top:10px;
+}
+
+.reveal{
+ background:white;
+ border-radius:13px;
+ margin:9px 0;
+ overflow:hidden;
+}
+
+.reveal button{
+ width:100%;
+ padding:16px;
+ text-align:left;
+ background:white;
+ font-weight:700;
+}
+
+.reveal div{
+ display:none;
+ padding:0 16px 16px;
+ font-size:13px;
+ white-space:pre-wrap;
+ line-height:1.8;
+}
+
 .reveal.open div{display:block}
-.filter{display:flex;gap:7px;overflow:auto;margin:10px 0}
-.filter button{white-space:nowrap;padding:9px 12px;border-radius:20px;background:white;font-size:11px}
-.filter button.active{background:var(--green);color:white}
-nav{position:fixed;bottom:0;left:0;right:0;height:72px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;z-index:5}
-nav button{background:none;color:var(--sub);font-size:11px}
-nav .add{background:var(--green);color:white;width:45px;height:45px;border-radius:15px;font-size:25px}
-.toast{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);background:#343b32;color:white;padding:11px 17px;border-radius:25px;font-size:12px;display:none;z-index:20;white-space:nowrap}
+
+.filter{
+ display:flex;
+ gap:7px;
+ overflow:auto;
+ margin:10px 0;
+}
+
+.filter button{
+ white-space:nowrap;
+ padding:9px 12px;
+ border-radius:20px;
+ background:white;
+ font-size:11px;
+}
+
+.filter button.active{
+ background:var(--green);
+ color:white;
+}
+
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ height:72px;
+ background:white;
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ z-index:5;
+}
+
+nav button{
+ background:none;
+ color:var(--sub);
+ font-size:11px;
+}
+
+nav .add{
+ background:var(--green);
+ color:white;
+ width:45px;
+ height:45px;
+ border-radius:15px;
+ font-size:25px;
+}
+
+.toast{
+ position:fixed;
+ bottom:85px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#343b32;
+ color:white;
+ padding:11px 17px;
+ border-radius:25px;
+ font-size:12px;
+ display:none;
+ z-index:20;
+ white-space:nowrap;
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<div>
-<div class="logo">오답<span>노트.</span></div>
-<small>나의 문제를 모으고, 다시 이해하는 시간</small>
-</div>
-<button class="outline" onclick="screen('settings')">⚙</button>
+ <div>
+  <div class="logo">오답<span>노트.</span></div>
+  <small>나의 문제를 모으고, 다시 이해하는 시간</small>
+ </div>
+ <button class="outline" onclick="screen('settings')">⚙</button>
 </header>
 
 <main>
+
+<!-- 홈 -->
 <section id="home" class="screen active">
-<h2>오늘도 차근차근 📖</h2>
-<p>모르는 문제를 하나씩 이해해 봐요.</p>
+ <h2>오늘도 차근차근 📖</h2>
+ <p>모르는 문제를 하나씩 이해해 봐요.</p>
 
-<div class="stats">
-<div class="stat"><small>전체 문제</small><b id="total">0</b></div>
-<div class="stat"><small>복습 전</small><b id="before">0</b></div>
-<div class="stat"><small>이해 완료</small><b id="done">0</b></div>
-</div>
+ <div class="stats">
+  <div class="stat"><small>전체 문제</small><b id="total">0</b></div>
+  <div class="stat"><small>복습 전</small><b id="before">0</b></div>
+  <div class="stat"><small>이해 완료</small><b id="done">0</b></div>
+ </div>
 
-<div class="card">
-<b>나의 학습 진행률 <span id="rate">0%</span></b>
-<div class="progress"><div id="bar"></div></div>
-<small>문제를 하나씩 이해해 보세요.</small>
-</div>
+ <div class="card">
+  <b>나의 학습 진행률 <span id="rate">0%</span></b>
+  <div class="progress"><div id="bar"></div></div>
+  <small>문제를 하나씩 이해해 보세요.</small>
+ </div>
 
-<button class="primary full" onclick="newQuestion()">＋ 새로운 문제 저장하기</button>
-<h3>최근 저장한 문제</h3>
-<div id="recent"></div>
-<h3>다시 확인할 문제</h3>
-<div id="homeReview"></div>
+ <button class="primary full" onclick="newQuestion()">＋ 새로운 문제 저장하기</button>
+
+ <h3>최근 저장한 문제</h3>
+ <div id="recent"></div>
+
+ <h3>다시 확인할 문제</h3>
+ <div id="homeReview"></div>
 </section>
 
+<!-- 문제 추가 -->
 <section id="add" class="screen">
-<div class="heading">
-<h2 id="formTitle">문제 저장하기</h2>
-<p>문제를 사진이나 글로 기록해 보세요.</p>
-</div>
+ <div class="heading">
+  <h2 id="formTitle">문제 저장하기</h2>
+  <p>문제를 사진이나 글로 기록해 보세요.</p>
+ </div>
 
-<form id="form">
-<div class="field">
-<label>과목</label>
-<select id="subject">
-<option>국어</option><option>수학</option><option>영어</option>
-<option>사회</option><option>과학</option><option>한국사</option><option>기타</option>
-</select>
-</div>
+ <form id="form">
 
-<div class="field">
-<label>단원</label>
-<input id="unit" placeholder="예: 미분, 경제생활과 선택">
-</div>
+  <div class="field">
+   <label>과목</label>
+   <select id="subject">
+    <option>국어</option>
+    <option>수학</option>
+    <option>영어</option>
+    <option>사회</option>
+    <option>과학</option>
+    <option>한국사</option>
+    <option>기타</option>
+   </select>
+  </div>
 
-<div class="field">
-<label>문제 출처</label>
-<input id="source" placeholder="예: 수능특강 p.35">
-</div>
+  <div class="field">
+   <label>단원</label>
+   <input id="unit" placeholder="예: 미분, 경제생활과 선택">
+  </div>
 
-<div class="field">
-<label>문제 사진</label>
+  <div class="field">
+   <label>문제 출처</label>
+   <input id="source" placeholder="예: 수능특강 p.35">
+  </div>
 
-<div class="photo-actions">
-<button type="button" onclick="document.getElementById('gallery').click()">🖼 갤러리에서 선택</button>
-<button type="button" onclick="document.getElementById('camera').click()">📷 바로 촬영</button>
-</div>
+  <div class="field">
+   <label>문제 사진</label>
 
-<input hidden type="file" id="gallery" accept="image/*">
-<input hidden type="file" id="camera" accept="image/*" capture="environment">
+   <div class="photo-actions">
+    <button type="button" onclick="document.getElementById('gallery').click()">🖼 갤러리에서 선택</button>
+    <button type="button" onclick="document.getElementById('camera').click()">📷 바로 촬영</button>
+   </div>
 
-<img id="preview" alt="사진 미리보기">
+   <input hidden type="file" id="gallery" accept="image/*">
+   <input hidden type="file" id="camera" accept="image/*" capture="environment">
 
-<div id="editor">
-<b style="font-size:13px">사진 편집하기</b>
+   <img id="preview" alt="사진 미리보기">
 
-<div class="tools">
-<button type="button" data-tool="erase" class="active" onclick="setTool('erase')">흰색 지우개</button>
-<button type="button" data-tool="blur" onclick="setTool('blur')">블러 지우개</button>
-<button type="button" data-tool="lasso" onclick="setTool('lasso')">올가미 블러</button>
-<button type="button" data-tool="crop" onclick="setTool('crop')">사진 자르기</button>
-</div>
+   <div id="editor">
+    <b style="font-size:13px">사진 편집하기</b>
 
-<div class="editor-help" id="toolHelp">손가락으로 필기 부분을 문지르면 흰색으로 덮어요.</div>
+    <div class="tools">
+     <button type="button" data-tool="erase" class="active" onclick="setTool('erase')">흰색 지우개</button>
+     <button type="button" data-tool="blur" onclick="setTool('blur')">블러 지우개</button>
+     <button type="button" data-tool="lasso" onclick="setTool('lasso')">올가미 블러</button>
+     <button type="button" data-tool="crop" onclick="setTool('crop')">사진 자르기</button>
+    </div>
 
-<canvas id="editCanvas"></canvas>
+    <div class="editor-help" id="toolHelp">
+     손가락으로 필기 부분을 문지르면 흰색으로 덮어요.
+    </div>
 
-<label style="font-size:11px">브러시 크기</label>
-<input id="brushSize" type="range" min="5" max="100" value="28">
+    <canvas id="editCanvas"></canvas>
 
-<div class="tool-row">
-<button type="button" class="outline" onclick="undo()">↶ 실행 취소</button>
-<button type="button" class="outline" onclick="redo()">↷ 다시 실행</button>
-<button type="button" class="outline" onclick="resetPhoto()">원본으로</button>
-</div>
+    <label style="font-size:11px">브러시 크기</label>
+    <input id="brushSize" type="range" min="5" max="100" value="28">
 
-<div class="tool-row">
-<button type="button" class="outline" onclick="cancelCrop()">자르기 취소</button>
-<button type="button" class="primary" onclick="applyCrop()">자르기 적용</button>
-</div>
+    <div class="tool-row">
+     <button type="button" class="outline" onclick="undo()">↶ 실행 취소</button>
+     <button type="button" class="outline" onclick="redo()">↷ 다시 실행</button>
+     <button type="button" class="outline" onclick="resetPhoto()">원본으로</button>
+    </div>
 
-<button type="button" class="primary full" onclick="applyPhoto()">편집 내용 적용</button>
+    <div class="tool-row">
+     <button type="button" class="outline" onclick="cancelCrop()">자르기 취소</button>
+     <button type="button" class="primary" onclick="applyCrop()">자르기 적용</button>
+    </div>
 
-<p class="editor-help">
-올가미는 블러할 영역을 손가락으로 둘러싸면 내부에만 블러가 적용돼요.
-선택 경계선은 편집 화면에만 표시되며 최종 사진에는 저장되지 않아요.
-</p>
-</div>
+    <button type="button" class="primary full" onclick="applyPhoto()">편집 내용 적용</button>
 
-<button type="button" class="outline full" id="removePhoto" onclick="removeImage()" style="display:none">사진 삭제</button>
-</div>
+    <p class="editor-help">
+     올가미로 블러할 영역을 둘러싸면 내부에만 블러가 적용돼요.
+     선택선은 편집 화면에만 보이며 저장되는 사진에는 포함되지 않아요.
+    </p>
+   </div>
 
-<div class="field">
-<label>문제 내용</label>
-<textarea id="question" placeholder="문제 내용을 입력하세요."></textarea>
-</div>
+   <button type="button" class="outline full" id="removePhoto" onclick="removeImage()" style="display:none">
+    사진 삭제
+   </button>
+  </div>
 
-<div class="field">
-<label>모르는 이유</label>
-<textarea id="reason" placeholder="어떤 부분을 몰랐나요?"></textarea>
-</div>
+  <div class="field">
+   <label>문제 내용</label>
+   <textarea id="question" placeholder="문제 내용을 입력하세요."></textarea>
+  </div>
 
-<div class="field">
-<label>정답</label>
-<textarea id="answer" placeholder="정답을 입력하세요."></textarea>
-</div>
+  <div class="field">
+   <label>모르는 이유</label>
+   <textarea id="reason" placeholder="어떤 부분을 몰랐나요?"></textarea>
+  </div>
 
-<div class="field">
-<label>풀이 및 해설</label>
-<textarea id="solution" placeholder="풀이 과정을 기록하세요."></textarea>
-</div>
+  <div class="field">
+   <label>정답</label>
+   <textarea id="answer" placeholder="정답을 입력하세요."></textarea>
+  </div>
 
-<button class="primary full" type="submit">저장하기</button>
-<button class="outline full" type="button" onclick="screen('home')">취소</button>
-</form>
+  <div class="field">
+   <label>풀이 및 해설</label>
+   <textarea id="solution" placeholder="풀이 과정을 기록하세요."></textarea>
+  </div>
+
+  <button class="primary full" type="submit">저장하기</button>
+  <button class="outline full" type="button" onclick="screen('home')">취소</button>
+
+ </form>
 </section>
 
+<!-- 문제 모음 -->
 <section id="list" class="screen">
-<h2>나의 문제 모음</h2>
-<p>저장한 문제를 과목과 단원별로 확인해요.</p>
-<input id="search" placeholder="🔍 문제, 단원, 출처 검색">
+ <h2>나의 문제 모음</h2>
+ <p>저장한 문제를 과목과 단원별로 확인해요.</p>
 
-<div class="filter" id="subjects">
-<button class="active" onclick="filterSubject('전체',this)">전체</button>
-<button onclick="filterSubject('국어',this)">국어</button>
-<button onclick="filterSubject('수학',this)">수학</button>
-<button onclick="filterSubject('영어',this)">영어</button>
-<button onclick="filterSubject('사회',this)">사회</button>
-<button onclick="filterSubject('과학',this)">과학</button>
-<button onclick="filterSubject('한국사',this)">한국사</button>
-<button onclick="filterSubject('기타',this)">기타</button>
-</div>
+ <input id="search" placeholder="🔍 문제, 단원, 출처 검색">
 
-<div class="filter" id="statuses">
-<button class="active" onclick="filterStatus('전체',this)">전체 상태</button>
-<button onclick="filterStatus('복습 전',this)">복습 전</button>
-<button onclick="filterStatus('복습 중',this)">복습 중</button>
-<button onclick="filterStatus('이해 완료',this)">이해 완료</button>
-</div>
+ <div class="filter" id="subjects">
+  <button class="active" onclick="filterSubject('전체',this)">전체</button>
+  <button onclick="filterSubject('국어',this)">국어</button>
+  <button onclick="filterSubject('수학',this)">수학</button>
+  <button onclick="filterSubject('영어',this)">영어</button>
+  <button onclick="filterSubject('사회',this)">사회</button>
+  <button onclick="filterSubject('과학',this)">과학</button>
+  <button onclick="filterSubject('한국사',this)">한국사</button>
+  <button onclick="filterSubject('기타',this)">기타</button>
+ </div>
 
-<div id="listItems"></div>
+ <div class="filter" id="statuses">
+  <button class="active" onclick="filterStatus('전체',this)">전체 상태</button>
+  <button onclick="filterStatus('복습 전',this)">복습 전</button>
+  <button onclick="filterStatus('복습 중',this)">복습 중</button>
+  <button onclick="filterStatus('이해 완료',this)">이해 완료</button>
+ </div>
+
+ <div id="listItems"></div>
 </section>
 
+<!-- 복습 -->
 <section id="review" class="screen">
-<h2>다시 풀어보기</h2>
-<p>아직 이해하지 못한 문제를 다시 확인해요.</p>
-<div id="reviewItems"></div>
+ <h2>다시 풀어보기</h2>
+ <p>아직 이해하지 못한 문제를 다시 확인해요.</p>
+ <div id="reviewItems"></div>
 </section>
 
+<!-- 상세 -->
 <section id="detailScreen" class="screen">
-<h2>문제 풀어보기</h2>
-<p id="meta"></p>
+ <h2>문제 풀어보기</h2>
+ <p id="meta"></p>
 
-<div class="detail">
-<b>문제</b>
-<div id="detailQuestion"></div>
-<img id="detailImage" style="display:none">
-</div>
+ <div class="detail">
+  <b>문제</b>
+  <div id="detailQuestion"></div>
+  <img id="detailImage" style="display:none">
+ </div>
 
-<div id="detailSource" class="card" style="display:none"></div>
+ <div id="detailSource" class="card" style="display:none"></div>
 
-<h3>문제 확인 후 열어보기</h3>
-<div id="reveals"></div>
+ <h3>문제 확인 후 열어보기</h3>
+ <div id="reveals"></div>
 
-<h3>복습 상태</h3>
-<div class="filter">
-<button onclick="changeStatus('복습 전')">복습 전</button>
-<button onclick="changeStatus('복습 중')">복습 중</button>
-<button onclick="changeStatus('이해 완료')">이해 완료</button>
-</div>
+ <h3>복습 상태</h3>
+ <div class="filter">
+  <button onclick="changeStatus('복습 전')">복습 전</button>
+  <button onclick="changeStatus('복습 중')">복습 중</button>
+  <button onclick="changeStatus('이해 완료')">이해 완료</button>
+ </div>
 
-<button class="outline full" onclick="editQuestion()">수정하기</button>
-<button class="outline full" onclick="deleteQuestion()">삭제하기</button>
-<button class="primary full" onclick="screen('list')">목록으로 돌아가기</button>
+ <button class="outline full" onclick="editQuestion()">수정하기</button>
+ <button class="outline full" onclick="deleteQuestion()">삭제하기</button>
+ <button class="primary full" onclick="screen('list')">목록으로 돌아가기</button>
 </section>
 
+<!-- 설정 -->
 <section id="settings" class="screen">
-<h2>설정</h2>
-<div class="settings">
-<h3>💾 데이터 백업</h3>
-<p>문제와 사진을 JSON 파일로 저장해요.</p>
-<button class="primary full" onclick="backup()">백업하기</button>
-</div>
+ <h2>설정</h2>
 
-<div class="settings">
-<h3>📂 데이터 복원</h3>
-<p>백업 파일의 내용으로 현재 데이터를 교체해요.</p>
-<input type="file" id="restore" accept=".json,application/json">
-</div>
+ <div class="settings">
+  <h3>💾 데이터 백업</h3>
+  <p>문제와 사진을 JSON 파일로 저장해요.</p>
+  <button class="primary full" onclick="backup()">백업하기</button>
+ </div>
 
-<div class="settings">
-<p>문제는 현재 브라우저에 저장됩니다. 기기 변경 전 백업해 주세요.</p>
-</div>
+ <div class="settings">
+  <h3>📂 데이터 복원</h3>
+  <p>백업 파일의 내용으로 현재 데이터를 교체해요.</p>
+  <input type="file" id="restore" accept=".json,application/json">
+ </div>
+
+ <div class="settings">
+  <p>문제는 현재 브라우저에 저장됩니다. 기기 변경 전 백업해 주세요.</p>
+ </div>
 </section>
+
 </main>
 
 <nav>
-<button onclick="screen('home')">⌂<br>홈</button>
-<button onclick="screen('list')">▤<br>문제 모음</button>
-<button class="add" onclick="newQuestion()">+</button>
-<button onclick="screen('review')">↻<br>복습</button>
-<button onclick="screen('settings')">⚙<br>설정</button>
+ <button onclick="screen('home')">⌂<br>홈</button>
+ <button onclick="screen('list')">▤<br>문제 모음</button>
+ <button class="add" onclick="newQuestion()">+</button>
+ <button onclick="screen('review')">↻<br>복습</button>
+ <button onclick="screen('settings')">⚙<br>설정</button>
 </nav>
 
 <div class="toast" id="toast"></div>
@@ -304,6 +585,7 @@ nav .add{background:var(--green);color:white;width:45px;height:45px;border-radiu
 const KEY="wrong-note-app-v1";
 
 let questions=[];
+
 try{
  questions=JSON.parse(localStorage.getItem(KEY))||[];
 }catch(e){
@@ -322,8 +604,17 @@ questions=questions.map(q=>({
  ...q
 }));
 
-let selectedImage="",originalImage="",editingId=null,currentId=null;
-let subjectFilter="전체",statusFilter="전체";
+let selectedImage="";
+let originalImage="";
+let editingId=null;
+let currentId=null;
+
+let subjectFilter="전체";
+let statusFilter="전체";
+
+/* =========================
+   공통 기능
+========================= */
 
 function save(){
  try{
@@ -336,23 +627,35 @@ function save(){
 }
 
 function toast(t){
- let e=document.getElementById("toast");
+ const e=document.getElementById("toast");
  e.textContent=t;
  e.style.display="block";
+
  clearTimeout(window.tt);
- window.tt=setTimeout(()=>e.style.display="none",2300);
+
+ window.tt=setTimeout(()=>{
+  e.style.display="none";
+ },2300);
 }
 
 function esc(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
  }[c]));
 }
 
 function screen(id){
- document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".screen").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
+
  if(id==="home")home();
  if(id==="list")renderList();
  if(id==="review")renderReview();
@@ -366,12 +669,13 @@ function newQuestion(){
 function resetForm(){
  document.getElementById("form").reset();
  removeImage();
+
  editingId=null;
  document.getElementById("formTitle").textContent="문제 저장하기";
 }
 
 function date(s){
- return new Date(s).toLocaleDateString("ko-KR");
+ return s?new Date(s).toLocaleDateString("ko-KR"):"날짜 없음";
 }
 
 /* =========================
@@ -383,41 +687,65 @@ const ctx=canvas.getContext("2d");
 
 let baseImage=new Image();
 let baseData="";
+
 let strokes=[];
 let redoStrokes=[];
+
 let tool="erase";
 let drawing=false;
 let currentStroke=null;
+
 let lassoPoints=[];
+let lassoDrawing=false;
+
 let cropRect=null;
 let cropStart=null;
+let cropDrawing=false;
+
+let history=[];
+let future=[];
 
 /* 사진 불러오기 */
 
 function loadPhoto(data,original){
  originalImage=original||data;
- baseData=data;
  selectedImage=data;
 
- baseImage=new Image();
+ const sourceImage=new Image();
 
- baseImage.onload=()=>{
-  let scale=Math.min(1,1400/baseImage.width,1400/baseImage.height);
+ sourceImage.onload=()=>{
+  const scale=Math.min(
+   1,
+   1400/sourceImage.width,
+   1400/sourceImage.height
+  );
 
-  canvas.width=Math.round(baseImage.width*scale);
-  canvas.height=Math.round(baseImage.height*scale);
+  canvas.width=Math.max(1,Math.round(sourceImage.width*scale));
+  canvas.height=Math.max(1,Math.round(sourceImage.height*scale));
 
-  baseData=canvas.toDataURL("image/jpeg",.88);
+  // 중요: 이미지 크기를 조정한 뒤 실제로 캔버스에 먼저 그린다.
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(sourceImage,0,0,canvas.width,canvas.height);
+
+  baseData=canvas.toDataURL("image/jpeg",.9);
 
   baseImage=new Image();
+
   baseImage.onload=()=>{
    strokes=[];
    redoStrokes=[];
    history=[];
    future=[];
+
+   currentStroke=null;
+   drawing=false;
+
+   lassoPoints=[];
+   lassoDrawing=false;
+
    cropRect=null;
    cropStart=null;
-   lassoPoints=[];
+   cropDrawing=false;
 
    renderCanvas();
 
@@ -425,13 +753,18 @@ function loadPhoto(data,original){
    document.getElementById("preview").style.display="none";
    document.getElementById("removePhoto").style.display="block";
   };
+
   baseImage.src=baseData;
  };
 
- baseImage.src=data;
+ sourceImage.onerror=()=>{
+  toast("사진을 불러오지 못했어요.");
+ };
+
+ sourceImage.src=data;
 }
 
-/* 편집 화면 그리기 */
+/* 편집된 이미지의 기본 화면 그리기 */
 
 function renderCanvas(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -441,18 +774,19 @@ function renderCanvas(){
  }
 
  [...strokes,...(currentStroke?[currentStroke]:[])].forEach(s=>{
-  if(s.type==="lasso")return;
-  if(!s.points.length)return;
+  if(s.type==="lasso"||!s.points.length)return;
 
   ctx.save();
+
   ctx.lineCap="round";
   ctx.lineJoin="round";
+  ctx.lineWidth=s.size;
 
   if(s.type==="erase"){
    ctx.globalCompositeOperation="source-over";
+   ctx.filter="none";
    ctx.strokeStyle="#fff";
    ctx.fillStyle="#fff";
-   ctx.filter="none";
   }else{
    ctx.globalCompositeOperation="source-over";
    ctx.filter="blur("+Math.max(3,s.size*.22)+"px)";
@@ -460,14 +794,21 @@ function renderCanvas(){
    ctx.fillStyle="#777";
   }
 
-  ctx.lineWidth=s.size;
   ctx.beginPath();
   ctx.moveTo(s.points[0].x,s.points[0].y);
 
-  s.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+  s.points.slice(1).forEach(p=>{
+   ctx.lineTo(p.x,p.y);
+  });
 
   if(s.points.length===1){
-   ctx.arc(s.points[0].x,s.points[0].y,s.size/2,0,Math.PI*2);
+   ctx.arc(
+    s.points[0].x,
+    s.points[0].y,
+    s.size/2,
+    0,
+    Math.PI*2
+   );
    ctx.fill();
   }else{
    ctx.stroke();
@@ -476,38 +817,68 @@ function renderCanvas(){
   ctx.restore();
  });
 
- // 올가미 선은 편집 화면에만 표시
- // 최종 사진을 만드는 함수에서는 이 선을 사용하지 않음
+ // 올가미 선택선: 편집 화면에서만 표시
  if(tool==="lasso"&&lassoPoints.length){
   ctx.save();
+
   ctx.filter="none";
+  ctx.globalCompositeOperation="source-over";
   ctx.strokeStyle="#8c9b83";
   ctx.lineWidth=2;
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
   ctx.setLineDash([6,4]);
+
   ctx.beginPath();
   ctx.moveTo(lassoPoints[0].x,lassoPoints[0].y);
-  lassoPoints.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
+
+  lassoPoints.slice(1).forEach(p=>{
+   ctx.lineTo(p.x,p.y);
+  });
+
   ctx.stroke();
   ctx.restore();
  }
 
+ // 자르기 미리보기
  if(tool==="crop"&&cropRect){
+  const clean=cleanCanvas();
+
   ctx.save();
-  ctx.fillStyle="rgba(0,0,0,.35)";
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(clean,0,0);
+
+  // 전체를 어둡게 표시
+  ctx.fillStyle="rgba(0,0,0,.38)";
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.clearRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
-  ctx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+
+  // 선택 영역은 원래 사진으로 다시 표시
+  ctx.drawImage(
+   clean,
+   cropRect.x,cropRect.y,cropRect.w,cropRect.h,
+   cropRect.x,cropRect.y,cropRect.w,cropRect.h
+  );
+
+  // 선택 영역 테두리
   ctx.strokeStyle="#8c9b83";
   ctx.lineWidth=3;
-  ctx.strokeRect(cropRect.x,cropRect.y,cropRect.w,cropRect.h);
+  ctx.setLineDash([]);
+  ctx.strokeRect(
+   cropRect.x,
+   cropRect.y,
+   cropRect.w,
+   cropRect.h
+  );
+
   ctx.restore();
  }
 }
 
-/* 화면 좌표 변환 */
+/* 화면 좌표를 실제 이미지 좌표로 변환 */
 
 function coords(e){
- let r=canvas.getBoundingClientRect();
+ const r=canvas.getBoundingClientRect();
 
  return{
   x:(e.clientX-r.left)*canvas.width/r.width,
@@ -515,19 +886,23 @@ function coords(e){
  };
 }
 
-/* 선택 도구 */
+/* 도구 선택 */
 
 function setTool(t){
  tool=t;
+
  lassoPoints=[];
+ lassoDrawing=false;
+
  cropRect=null;
  cropStart=null;
+ cropDrawing=false;
 
  document.querySelectorAll("[data-tool]").forEach(b=>{
   b.classList.toggle("active",b.dataset.tool===t);
  });
 
- let help={
+ const help={
   erase:"손가락으로 문지르면 해당 부분을 흰색으로 덮어요.",
   blur:"손가락으로 문지르면 해당 부분이 흐려져요.",
   lasso:"블러할 영역을 손가락으로 한 바퀴 둘러싸세요.",
@@ -535,10 +910,11 @@ function setTool(t){
  };
 
  document.getElementById("toolHelp").textContent=help[t];
+
  renderCanvas();
 }
 
-/* 마우스 및 터치 입력 */
+/* 캔버스 터치 시작 */
 
 canvas.addEventListener("pointerdown",e=>{
  if(!baseData)return;
@@ -546,10 +922,11 @@ canvas.addEventListener("pointerdown",e=>{
  e.preventDefault();
  canvas.setPointerCapture(e.pointerId);
 
- let p=coords(e);
+ const p=coords(e);
 
  if(tool==="lasso"){
   lassoPoints=[p];
+  lassoDrawing=true;
   renderCanvas();
   return;
  }
@@ -557,6 +934,7 @@ canvas.addEventListener("pointerdown",e=>{
  if(tool==="crop"){
   cropStart=p;
   cropRect={x:p.x,y:p.y,w:0,h:0};
+  cropDrawing=true;
   renderCanvas();
   return;
  }
@@ -565,26 +943,29 @@ canvas.addEventListener("pointerdown",e=>{
 
  currentStroke={
   type:tool,
-  size:+document.getElementById("brushSize").value,
+  size:Number(document.getElementById("brushSize").value),
   points:[p]
  };
 
  renderCanvas();
 });
 
+/* 캔버스 터치 이동 */
+
 canvas.addEventListener("pointermove",e=>{
- if(!drawing&&tool!=="lasso"&&tool!=="crop")return;
+ if(!drawing&&!lassoDrawing&&!cropDrawing)return;
 
  e.preventDefault();
- let p=coords(e);
 
- if(tool==="lasso"&&e.buttons){
+ const p=coords(e);
+
+ if(tool==="lasso"&&lassoDrawing){
   lassoPoints.push(p);
   renderCanvas();
   return;
  }
 
- if(tool==="crop"&&cropStart&&e.buttons){
+ if(tool==="crop"&&cropDrawing&&cropStart){
   cropRect={
    x:Math.min(p.x,cropStart.x),
    y:Math.min(p.y,cropStart.y),
@@ -602,37 +983,56 @@ canvas.addEventListener("pointermove",e=>{
  }
 });
 
-/* 올가미 및 브러시 종료 */
+/* 일반 브러시 종료 */
 
 function finishDraw(){
  if(drawing&&currentStroke){
   strokes.push(currentStroke);
   redoStrokes=[];
+
   currentStroke=null;
   drawing=false;
+
   renderCanvas();
  }
 }
 
-canvas.addEventListener("pointerup",e=>{
- if(tool==="lasso"){
+/* 터치 종료 */
+
+canvas.addEventListener("pointerup",()=>{
+ if(tool==="lasso"&&lassoDrawing){
+  lassoDrawing=false;
+
   if(lassoPoints.length>2){
    applyLasso();
   }else{
    lassoPoints=[];
    renderCanvas();
   }
+
   return;
  }
 
- if(tool==="crop")return;
+ if(tool==="crop"&&cropDrawing){
+  cropDrawing=false;
+  renderCanvas();
+  return;
+ }
 
  finishDraw();
 });
 
+/* 터치 취소 */
+
 canvas.addEventListener("pointercancel",()=>{
  if(tool==="lasso"){
+  lassoDrawing=false;
   lassoPoints=[];
+  renderCanvas();
+ }else if(tool==="crop"){
+  cropDrawing=false;
+  cropStart=null;
+  cropRect=null;
   renderCanvas();
  }else{
   finishDraw();
@@ -640,15 +1040,8 @@ canvas.addEventListener("pointercancel",()=>{
 });
 
 /* =========================
-   올가미 블러 핵심 수정 부분
+   깨끗한 이미지 만들기
 ========================= */
-
-/*
-  화면에 보이는 선택선을 제외한
-  깨끗한 이미지 캔버스를 만든다.
-
-  최종 사진에는 올가미 선이 들어가지 않는다.
-*/
 
 function cleanCanvas(){
  const clean=document.createElement("canvas");
@@ -658,16 +1051,15 @@ function cleanCanvas(){
 
  const cleanCtx=clean.getContext("2d");
 
- // 기존 이미지와 일반 편집 내용만 그린다.
- // 올가미 선택선은 그리지 않는다.
  if(baseImage.complete&&baseImage.naturalWidth){
-  cleanCtx.drawImage(baseImage,0,0,canvas.width,canvas.height);
+  cleanCtx.drawImage(baseImage,0,0,clean.width,clean.height);
  }
 
  [...strokes,...(currentStroke?[currentStroke]:[])].forEach(s=>{
   if(s.type==="lasso"||!s.points.length)return;
 
   cleanCtx.save();
+
   cleanCtx.lineCap="round";
   cleanCtx.lineJoin="round";
   cleanCtx.lineWidth=s.size;
@@ -708,22 +1100,25 @@ function cleanCanvas(){
  return clean;
 }
 
-/* 실행 취소 기록 */
-
-let history=[];
-let future=[];
+/* =========================
+   실행 취소 기록
+========================= */
 
 function snapshot(){
  const clean=cleanCanvas();
 
  history.push(clean.toDataURL("image/png"));
 
- if(history.length>12)history.shift();
+ if(history.length>12){
+  history.shift();
+ }
 
  future=[];
 }
 
-/* 올가미 내부에만 블러 적용 */
+/* =========================
+   올가미 블러
+========================= */
 
 function applyLasso(){
  const points=lassoPoints.slice();
@@ -734,86 +1129,185 @@ function applyLasso(){
   return;
  }
 
- // 선택선이 없는 깨끗한 이미지
+ // 올가미 선택선이 없는 원본 편집 이미지
  const clean=cleanCanvas();
 
- // 실행 취소를 위한 원본 저장
+ // 실행 취소용 기록
  history.push(clean.toDataURL("image/png"));
 
- if(history.length>12)history.shift();
+ if(history.length>12){
+  history.shift();
+ }
 
  future=[];
  redoStrokes=[];
 
- // 블러 이미지 생성
+ const w=clean.width;
+ const h=clean.height;
+
+ // 블러 경계가 사진 가장자리에서 잘리지 않도록 여유 공간 추가
+ const padding=35;
+
+ const paddedWidth=w+padding*2;
+ const paddedHeight=h+padding*2;
+
+ /*
+  * 1. 원본 사진을 여유 공간이 있는 캔버스에 그림
+  * 2. 블러를 적용
+  * 여유 공간 덕분에 이미지 바깥쪽의 투명 영역이
+  * 선택 경계에 검은색으로 비치는 현상을 줄임
+  */
+
  const blurred=document.createElement("canvas");
- blurred.width=clean.width;
- blurred.height=clean.height;
+ blurred.width=paddedWidth;
+ blurred.height=paddedHeight;
 
  const blurCtx=blurred.getContext("2d");
 
- blurCtx.filter="blur(9px)";
- blurCtx.drawImage(clean,0,0);
+ blurCtx.imageSmoothingEnabled=true;
+ blurCtx.imageSmoothingQuality="high";
+ blurCtx.filter="blur(11px)";
+
+ blurCtx.drawImage(
+  clean,
+  padding,
+  padding,
+  w,
+  h
+ );
+
  blurCtx.filter="none";
 
- // 최종 결과용 캔버스
+ /*
+  * 마스크 캔버스
+  *
+  * 중요:
+  * 검은색 배경을 채우지 않음.
+  * 투명한 배경 위에 선택 영역만 흰색으로 그림.
+  *
+  * destination-in은 색상이 아니라 알파값을 기준으로
+  * 합성하기 때문에 바깥쪽은 반드시 투명해야 함.
+  */
+
+ const mask=document.createElement("canvas");
+ mask.width=paddedWidth;
+ mask.height=paddedHeight;
+
+ const maskCtx=mask.getContext("2d");
+
+ maskCtx.clearRect(0,0,paddedWidth,paddedHeight);
+
+ maskCtx.fillStyle="rgba(255,255,255,1)";
+ maskCtx.beginPath();
+
+ maskCtx.moveTo(
+  points[0].x+padding,
+  points[0].y+padding
+ );
+
+ for(let i=1;i<points.length;i++){
+  maskCtx.lineTo(
+   points[i].x+padding,
+   points[i].y+padding
+  );
+ }
+
+ maskCtx.closePath();
+ maskCtx.fill();
+
+ /*
+  * 경계선을 부드럽게 처리하기 위한 마스크
+  * 선택선 자체를 그리는 것이 아니므로
+  * 결과 이미지에 테두리가 생기지 않음.
+  */
+
+ const softMask=document.createElement("canvas");
+ softMask.width=paddedWidth;
+ softMask.height=paddedHeight;
+
+ const softCtx=softMask.getContext("2d");
+
+ softCtx.clearRect(0,0,paddedWidth,paddedHeight);
+ softCtx.filter="blur(2px)";
+ softCtx.drawImage(mask,0,0);
+ softCtx.filter="none";
+
+ /*
+  * 블러 이미지에 마스크 적용
+  * 마스크 바깥은 투명해짐.
+  */
+
+ blurCtx.globalCompositeOperation="destination-in";
+ blurCtx.drawImage(softMask,0,0);
+ blurCtx.globalCompositeOperation="source-over";
+
+ /*
+  * 최종 이미지
+  * 원본을 먼저 그리고 선택된 블러 영역만 위에 합성.
+  */
+
  const output=document.createElement("canvas");
- output.width=clean.width;
- output.height=clean.height;
+ output.width=w;
+ output.height=h;
 
  const outCtx=output.getContext("2d");
 
- // 원본 이미지를 먼저 그림
  outCtx.drawImage(clean,0,0);
 
- // 올가미 영역 안쪽만 선택
- outCtx.save();
+ outCtx.drawImage(
+  blurred,
+  padding,
+  padding,
+  w,
+  h,
+  0,
+  0,
+  w,
+  h
+ );
 
- outCtx.beginPath();
- outCtx.moveTo(points[0].x,points[0].y);
+ /*
+  * 결과 이미지에는 올가미 선을 그리는 코드가 없음.
+  * 따라서 선택 경계선은 최종 사진에 저장되지 않음.
+  */
 
- for(let i=1;i<points.length;i++){
-  outCtx.lineTo(points[i].x,points[i].y);
- }
+ baseData=output.toDataURL("image/png");
 
- outCtx.closePath();
- outCtx.clip();
-
- // 경계선을 그리지 않고 블러 이미지만 합성
- outCtx.drawImage(blurred,0,0);
-
- outCtx.restore();
-
- // 선택선 없이 최종 이미지 저장
- baseData=output.toDataURL("image/jpeg",.92);
-
- // 선택 정보 완전히 초기화
  lassoPoints=[];
+ lassoDrawing=false;
+
  strokes=[];
  currentStroke=null;
  drawing=false;
+
  cropRect=null;
  cropStart=null;
+ cropDrawing=false;
 
- // 최종 이미지로 교체
  baseImage=new Image();
 
  baseImage.onload=()=>{
-  canvas.width=baseImage.width;
-  canvas.height=baseImage.height;
+  canvas.width=w;
+  canvas.height=h;
 
   renderCanvas();
 
   toast("선택한 영역에 블러를 적용했어요.");
  };
 
+ baseImage.onerror=()=>{
+  toast("블러 적용 중 오류가 발생했어요.");
+ };
+
  baseImage.src=baseData;
 }
 
-/* 실행 취소 및 다시 실행 */
+/* =========================
+   실행 취소 및 다시 실행
+========================= */
 
 function restoreShot(data){
- let im=new Image();
+ const im=new Image();
 
  im.onload=()=>{
   canvas.width=im.width;
@@ -821,11 +1315,19 @@ function restoreShot(data){
 
   baseImage=im;
   baseData=data;
+
   strokes=[];
   redoStrokes=[];
+
   currentStroke=null;
+  drawing=false;
+
   lassoPoints=[];
+  lassoDrawing=false;
+
   cropRect=null;
+  cropStart=null;
+  cropDrawing=false;
 
   renderCanvas();
  };
@@ -853,6 +1355,7 @@ function undo(){
  }
 
  future.push(cleanCanvas().toDataURL("image/png"));
+
  restoreShot(history.pop());
 }
 
@@ -872,7 +1375,9 @@ function redo(){
  toast("다시 실행할 내용이 없어요.");
 }
 
-/* 사진 자르기 */
+/* =========================
+   사진 자르기
+========================= */
 
 function applyCrop(){
  if(!cropRect||cropRect.w<10||cropRect.h<10){
@@ -882,20 +1387,27 @@ function applyCrop(){
 
  snapshot();
 
- let clean=cleanCanvas();
- let r=cropRect;
+ const clean=cleanCanvas();
+ const r=cropRect;
 
- let temp=document.createElement("canvas");
- temp.width=Math.round(r.w);
- temp.height=Math.round(r.h);
+ const temp=document.createElement("canvas");
+
+ temp.width=Math.max(1,Math.round(r.w));
+ temp.height=Math.max(1,Math.round(r.h));
 
  temp.getContext("2d").drawImage(
   clean,
-  r.x,r.y,r.w,r.h,
-  0,0,temp.width,temp.height
+  r.x,
+  r.y,
+  r.w,
+  r.h,
+  0,
+  0,
+  temp.width,
+  temp.height
  );
 
- baseData=temp.toDataURL("image/jpeg",.9);
+ baseData=temp.toDataURL("image/png");
 
  baseImage=new Image();
 
@@ -905,10 +1417,13 @@ function applyCrop(){
 
   strokes=[];
   redoStrokes=[];
+
   cropRect=null;
   cropStart=null;
+  cropDrawing=false;
 
   renderCanvas();
+
   toast("사진을 잘랐어요.");
  };
 
@@ -918,10 +1433,13 @@ function applyCrop(){
 function cancelCrop(){
  cropRect=null;
  cropStart=null;
+ cropDrawing=false;
  renderCanvas();
 }
 
-/* 원본으로 돌아가기 */
+/* =========================
+   원본으로 돌아가기
+========================= */
 
 function resetPhoto(){
  if(!originalImage)return;
@@ -930,15 +1448,16 @@ function resetPhoto(){
  toast("원본 사진으로 돌아갔어요.");
 }
 
-/* 편집 내용 적용 */
+/* =========================
+   편집 내용 적용
+========================= */
 
 function applyPhoto(){
- // 선택선과 편집용 표시가 포함되지 않은 이미지 사용
  const clean=cleanCanvas();
 
- selectedImage=clean.toDataURL("image/jpeg",.82);
+ selectedImage=clean.toDataURL("image/jpeg",.85);
 
- let p=document.getElementById("preview");
+ const p=document.getElementById("preview");
 
  p.src=selectedImage;
  p.style.display="block";
@@ -952,33 +1471,49 @@ function applyPhoto(){
  toast("사진 편집을 적용했어요.");
 }
 
-/* 사진 삭제 */
+/* =========================
+   사진 삭제
+========================= */
 
 function removeImage(){
  selectedImage="";
  originalImage="";
  baseData="";
+
  strokes=[];
  redoStrokes=[];
+
  history=[];
  future=[];
+
  lassoPoints=[];
  cropRect=null;
  cropStart=null;
+
  drawing=false;
  currentStroke=null;
+
+ lassoDrawing=false;
+ cropDrawing=false;
 
  document.getElementById("gallery").value="";
  document.getElementById("camera").value="";
 
- document.getElementById("preview").src="";
- document.getElementById("preview").style.display="none";
+ const preview=document.getElementById("preview");
+
+ preview.src="";
+ preview.style.display="none";
 
  document.getElementById("editor").style.display="none";
  document.getElementById("removePhoto").style.display="none";
+
+ canvas.width=0;
+ canvas.height=0;
 }
 
-/* 갤러리 및 카메라 */
+/* =========================
+   갤러리 및 카메라
+========================= */
 
 function chooseFile(file){
  if(!file)return;
@@ -988,26 +1523,45 @@ function chooseFile(file){
   return;
  }
 
- let reader=new FileReader();
+ const reader=new FileReader();
 
  reader.onload=()=>{
-  let im=new Image();
+  const im=new Image();
 
   im.onload=()=>{
-   let c=document.createElement("canvas");
-   let s=Math.min(1,1400/im.width,1400/im.height);
+   const c=document.createElement("canvas");
 
-   c.width=Math.round(im.width*s);
-   c.height=Math.round(im.height*s);
+   const scale=Math.min(
+    1,
+    1400/im.width,
+    1400/im.height
+   );
 
-   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+   c.width=Math.max(1,Math.round(im.width*scale));
+   c.height=Math.max(1,Math.round(im.height*scale));
 
-   let data=c.toDataURL("image/jpeg",.82);
+   c.getContext("2d").drawImage(
+    im,
+    0,
+    0,
+    c.width,
+    c.height
+   );
+
+   const data=c.toDataURL("image/jpeg",.85);
 
    loadPhoto(data,data);
   };
 
+  im.onerror=()=>{
+   toast("사진을 읽을 수 없어요.");
+  };
+
   im.src=reader.result;
+ };
+
+ reader.onerror=()=>{
+  toast("사진을 불러오지 못했어요.");
  };
 
  reader.readAsDataURL(file);
@@ -1022,27 +1576,27 @@ document.getElementById("camera").onchange=e=>{
 };
 
 /* =========================
-   문제 관리 기능
+   문제 저장 및 관리
 ========================= */
 
 document.getElementById("form").onsubmit=e=>{
  e.preventDefault();
 
- let question=document.getElementById("question").value.trim();
+ const questionText=document.getElementById("question").value.trim();
 
- if(!question&&!selectedImage){
+ if(!questionText&&!selectedImage){
   toast("문제 내용이나 사진을 추가해 주세요.");
   return;
  }
 
- let q={
-  subject:subject.value,
-  unit:unit.value.trim(),
-  source:source.value.trim(),
-  question,
-  reason:reason.value.trim(),
-  answer:answer.value.trim(),
-  solution:solution.value.trim(),
+ const q={
+  subject:document.getElementById("subject").value,
+  unit:document.getElementById("unit").value.trim(),
+  source:document.getElementById("source").value.trim(),
+  question:questionText,
+  reason:document.getElementById("reason").value.trim(),
+  answer:document.getElementById("answer").value.trim(),
+  solution:document.getElementById("solution").value.trim(),
   image:selectedImage,
   originalImage,
   status:"복습 전",
@@ -1051,13 +1605,18 @@ document.getElementById("form").onsubmit=e=>{
  };
 
  if(editingId){
-  let i=questions.findIndex(x=>x.id===editingId);
+  const i=questions.findIndex(x=>x.id===editingId);
+
   if(i<0)return;
 
-  let old=questions[i];
-  q={...old,...q};
+  const old=questions[i];
 
-  questions[i]=q;
+  q.id=old.id;
+  q.status=old.status;
+  q.createdAt=old.createdAt;
+  q.updatedAt=new Date().toISOString();
+
+  questions[i]={...old,...q};
 
   if(!save())return;
 
@@ -1066,6 +1625,7 @@ document.getElementById("form").onsubmit=e=>{
 
   toast("수정했어요.");
   detail(currentId);
+
  }else{
   q.id=Date.now().toString(36)+Math.random().toString(36).slice(2);
 
@@ -1083,185 +1643,266 @@ document.getElementById("form").onsubmit=e=>{
  }
 };
 
+/* 문제 카드 */
+
 function card(q){
  return `
  <div class="card">
- <span class="tag">${esc(q.subject)}</span>
- <span class="status">${esc(q.status)}</span>
- <div class="card-title">${esc(q.question||"사진으로 저장한 문제")}</div>
- <small>${esc(q.unit||"단원 미입력")} ${q.source?"· "+esc(q.source):""}</small>
- <button onclick="detail('${q.id}')">문제 풀기 →</button>
- <div style="clear:both"></div>
+  <span class="tag">${esc(q.subject)}</span>
+  <span class="status">${esc(q.status)}</span>
+
+  <div class="card-title">${esc(q.question||"사진으로 저장한 문제")}</div>
+
+  <small>
+   ${esc(q.unit||"단원 미입력")}
+   ${q.source?" · "+esc(q.source):""}
+  </small>
+
+  <button onclick="detail('${q.id}')">문제 풀기 →</button>
+  <div style="clear:both"></div>
  </div>`;
 }
 
+/* 홈 화면 */
+
 function home(){
- let n=questions.length;
- let d=questions.filter(q=>q.status==="이해 완료").length;
+ const n=questions.length;
 
- total.textContent=n;
- before.textContent=questions.filter(q=>q.status==="복습 전").length;
- done.textContent=d;
+ const d=questions.filter(q=>q.status==="이해 완료").length;
 
- let r=n?Math.round(d/n*100):0;
+ document.getElementById("total").textContent=n;
 
- rate.textContent=r+"%";
- bar.style.width=r+"%";
+ document.getElementById("before").textContent=
+  questions.filter(q=>q.status==="복습 전").length;
 
- recent.innerHTML=questions.length
-  ?questions.slice(0,3).map(card).join("")
-  :'<div class="empty">아직 저장한 문제가 없어요.</div>';
+ document.getElementById("done").textContent=d;
 
- homeReview.innerHTML=questions.filter(q=>q.status!=="이해 완료").slice(0,3).map(card).join("")
+ const r=n?Math.round(d/n*100):0;
+
+ document.getElementById("rate").textContent=r+"%";
+ document.getElementById("bar").style.width=r+"%";
+
+ document.getElementById("recent").innerHTML=
+  questions.length
+   ?questions.slice(0,3).map(card).join("")
+   :'<div class="empty">아직 저장한 문제가 없어요.</div>';
+
+ document.getElementById("homeReview").innerHTML=
+  questions.filter(q=>q.status!=="이해 완료").slice(0,3).map(card).join("")
   ||'<div class="empty">복습할 문제가 없어요!</div>';
 }
 
-function renderList(){
- let k=document.getElementById("search").value.toLowerCase();
+/* 문제 목록 */
 
- let a=questions.filter(q=>
+function renderList(){
+ const k=document.getElementById("search").value.toLowerCase();
+
+ const a=questions.filter(q=>
   (subjectFilter==="전체"||q.subject===subjectFilter)&&
   (statusFilter==="전체"||q.status===statusFilter)&&
   [q.question,q.unit,q.source,q.subject].join(" ").toLowerCase().includes(k)
  );
 
- listItems.innerHTML=a.map(card).join("")
+ document.getElementById("listItems").innerHTML=
+  a.map(card).join("")
   ||'<div class="empty">해당하는 문제가 없어요.</div>';
 }
 
+/* 복습 목록 */
+
 function renderReview(){
- reviewItems.innerHTML=questions.filter(q=>q.status!=="이해 완료").map(card).join("")
+ document.getElementById("reviewItems").innerHTML=
+  questions.filter(q=>q.status!=="이해 완료").map(card).join("")
   ||'<div class="empty">복습할 문제가 없어요.</div>';
 }
 
+/* 과목 필터 */
+
 function filterSubject(v,b){
  subjectFilter=v;
- document.querySelectorAll("#subjects button").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll("#subjects button").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  b.classList.add("active");
+
  renderList();
 }
 
+/* 상태 필터 */
+
 function filterStatus(v,b){
  statusFilter=v;
- document.querySelectorAll("#statuses button").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll("#statuses button").forEach(x=>{
+  x.classList.remove("active");
+ });
+
  b.classList.add("active");
+
  renderList();
 }
 
 document.getElementById("search").oninput=renderList;
 
+/* =========================
+   문제 상세 화면
+========================= */
+
 function detail(id){
- let q=questions.find(x=>x.id===id);
+ const q=questions.find(x=>x.id===id);
+
  if(!q)return;
 
  currentId=id;
 
- meta.textContent=q.subject+" · "+(q.unit||"단원 미입력")+" · "+date(q.createdAt);
- detailQuestion.textContent=q.question||"문제 내용 없음";
+ document.getElementById("meta").textContent=
+  q.subject+" · "+(q.unit||"단원 미입력")+" · "+date(q.createdAt);
+
+ document.getElementById("detailQuestion").textContent=
+  q.question||"문제 내용 없음";
+
+ const detailImage=document.getElementById("detailImage");
 
  detailImage.style.display=q.image?"block":"none";
  detailImage.src=q.image||"";
 
+ const detailSource=document.getElementById("detailSource");
+
  detailSource.style.display=q.source?"block":"none";
  detailSource.textContent="문제 출처: "+(q.source||"");
 
- let items=[
+ const items=[
   ["💡 모르는 이유",q.reason],
   ["✏️ 정답 확인하기",q.answer],
   ["📖 풀이 및 해설",q.solution]
  ];
 
- reveals.innerHTML=items.map((x,i)=>`
- <div class="reveal">
- <button onclick="this.parentElement.classList.toggle('open')">${x[0]}　⌄</button>
- <div>${esc(x[1]||"아직 기록하지 않았어요.")}</div>
- </div>
+ document.getElementById("reveals").innerHTML=items.map(x=>`
+  <div class="reveal">
+   <button onclick="this.parentElement.classList.toggle('open')">
+    ${x[0]}　⌄
+   </button>
+   <div>${esc(x[1]||"아직 기록하지 않았어요.")}</div>
+  </div>
  `).join("");
 
  screen("detailScreen");
 }
 
+/* 복습 상태 변경 */
+
 function changeStatus(s){
- let q=questions.find(x=>x.id===currentId);
+ const q=questions.find(x=>x.id===currentId);
+
  if(!q)return;
 
  q.status=s;
- save();
+
+ if(!save())return;
 
  toast("복습 상태를 변경했어요.");
  detail(currentId);
 }
 
+/* 문제 수정 */
+
 function editQuestion(){
- let q=questions.find(x=>x.id===currentId);
+ const q=questions.find(x=>x.id===currentId);
+
  if(!q)return;
 
  editingId=q.id;
 
- subject.value=q.subject;
- unit.value=q.unit||"";
- source.value=q.source||"";
- question.value=q.question||"";
- reason.value=q.reason||"";
- answer.value=q.answer||"";
- solution.value=q.solution||"";
+ document.getElementById("subject").value=q.subject||"국어";
+ document.getElementById("unit").value=q.unit||"";
+ document.getElementById("source").value=q.source||"";
+ document.getElementById("question").value=q.question||"";
+ document.getElementById("reason").value=q.reason||"";
+ document.getElementById("answer").value=q.answer||"";
+ document.getElementById("solution").value=q.solution||"";
 
  selectedImage=q.image||"";
  originalImage=q.originalImage||q.image||"";
 
  if(q.image){
-  document.getElementById("preview").src=q.image;
-  document.getElementById("preview").style.display="block";
+  const preview=document.getElementById("preview");
+
+  preview.src=q.image;
+  preview.style.display="block";
+
   document.getElementById("removePhoto").style.display="block";
 
   loadPhoto(q.image,originalImage);
+ }else{
+  removeImage();
  }
 
- formTitle.textContent="문제 수정하기";
+ document.getElementById("formTitle").textContent="문제 수정하기";
+
  screen("add");
 }
+
+/* 문제 삭제 */
 
 function deleteQuestion(){
  if(!confirm("이 문제를 삭제할까요?"))return;
 
  questions=questions.filter(x=>x.id!==currentId);
- save();
+
+ if(!save())return;
 
  toast("삭제했어요.");
  screen("list");
 }
 
-/* 백업 */
+/* =========================
+   백업
+========================= */
 
 function backup(){
- let blob=new Blob(
+ const blob=new Blob(
   [JSON.stringify({questions},null,2)],
   {type:"application/json"}
  );
 
- let a=document.createElement("a");
+ const a=document.createElement("a");
+
  a.href=URL.createObjectURL(blob);
  a.download="오답노트_백업.json";
+
  a.click();
 
- URL.revokeObjectURL(a.href);
+ setTimeout(()=>{
+  URL.revokeObjectURL(a.href);
+ },1000);
 }
 
-/* 복원 */
+/* =========================
+   복원
+========================= */
 
 document.getElementById("restore").onchange=e=>{
- let f=e.target.files[0];
+ const f=e.target.files[0];
+
  if(!f)return;
 
- let r=new FileReader();
+ const r=new FileReader();
 
  r.onload=()=>{
   try{
-   let d=JSON.parse(r.result);
+   const d=JSON.parse(r.result);
 
-   if(!Array.isArray(d.questions))throw 0;
+   if(!Array.isArray(d.questions)){
+    throw new Error("잘못된 백업 파일");
+   }
 
-   if(!confirm("현재 문제가 백업 파일로 교체됩니다. 계속할까요?"))return;
+   if(!confirm("현재 문제가 백업 파일로 교체됩니다. 계속할까요?")){
+    return;
+   }
+
+   const previous=questions;
 
    questions=d.questions.map(q=>({
     source:"",
@@ -1273,10 +1914,15 @@ document.getElementById("restore").onchange=e=>{
     ...q
    }));
 
-   save();
+   if(!save()){
+    questions=previous;
+    return;
+   }
+
    screen("home");
    toast("복원했어요.");
-  }catch(e){
+
+  }catch(err){
    toast("백업 파일을 확인해 주세요.");
   }
 
@@ -1286,15 +1932,18 @@ document.getElementById("restore").onchange=e=>{
  r.readAsText(f);
 };
 
-/* 시작 */
+/* =========================
+   시작
+========================= */
 
 home();
 
-if("serviceWorker"in navigator){
+if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
   navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
  });
 }
 </script>
+
 </body>
 </html>
